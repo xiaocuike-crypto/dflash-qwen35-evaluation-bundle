@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this evaluation bundle, please cite it using the metadata below."
+title: "DFlash on Qwen3.5-27B-FP8: Evaluation Bundle"
+type: dataset
+authors:
+  - name: "xiaocuike-crypto"
+repository-code: "https://github.com/xiaocuike-crypto/dflash-qwen35-evaluation-bundle"
+url: "https://github.com/xiaocuike-crypto/dflash-qwen35-evaluation-bundle"
+license: MIT
+version: "2026-04-18"
+date-released: 2026-04-18
+abstract: >
+  Archived evaluation bundle for testing DFlash speculative decoding on
+  Qwen3.5-27B-FP8 with vLLM, including scripts, reports, environment notes,
+  and raw A/B result artifacts.
+keywords:
+  - DFlash
+  - Qwen3.5
+  - vLLM
+  - speculative decoding
+  - evaluation
+preferred-citation:
+  type: report
+  authors:
+    - name: "xiaocuike-crypto"
+  title: "DFlash on Qwen3.5-27B-FP8: Evaluation Bundle"
+  year: 2026
+  url: "https://github.com/xiaocuike-crypto/dflash-qwen35-evaluation-bundle"

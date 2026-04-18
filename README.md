@@ -12,6 +12,17 @@ It includes:
 
 Chinese version: [README.zh-CN.md](README.zh-CN.md)
 
+## Quick Links
+
+- Chinese overview: [README.zh-CN.md](README.zh-CN.md)
+- Environment snapshot: [environment/ENVIRONMENT.md](environment/ENVIRONMENT.md)
+- Quality-first protocol: [docs/quality_first_test_protocol_20260418.md](docs/quality_first_test_protocol_20260418.md)
+- Closest candidate report: [raw_results/qfirst_spec8_full_report.md](raw_results/qfirst_spec8_full_report.md)
+- Token sweep summary: [docs/dflash_spec_tokens_curve_20260418.md](docs/dflash_spec_tokens_curve_20260418.md)
+- Third-party attribution: [THIRD_PARTY.md](THIRD_PARTY.md)
+- Citation metadata: [CITATION.cff](CITATION.cff)
+- Release notes: [CHANGELOG.md](CHANGELOG.md)
+
 ## Overview
 
 The goal of this evaluation was not just to ask whether DFlash is faster, but whether it is fast **without introducing unacceptable quality regressions**.
@@ -163,3 +174,18 @@ This bundle does **not** support stronger claims such as:
 - DFlash always delivers multi-x gains on every workload
 - the current tested config is already the production-optimal config
 
+## License
+
+Unless noted otherwise, the original code, documentation, and generated evaluation material in this repository are released under the [MIT License](LICENSE).
+
+This repository also includes third-party reference files copied from upstream model directories. Those files retain their own upstream licensing and attribution requirements. See [THIRD_PARTY.md](THIRD_PARTY.md).
+
+## Citation
+
+If you use this evaluation bundle in a paper, blog post, benchmark discussion, or internal report, use the metadata in [CITATION.cff](CITATION.cff).
+
+For upstream DFlash research, also cite the original paper referenced in [references/upstream/README.md](references/upstream/README.md).
+
+## Contributing
+
+This repository is primarily an archived evaluation bundle, not a general-purpose software project. Small corrections and documentation fixes are appropriate. For contribution scope and review expectations, see [CONTRIBUTING.md](CONTRIBUTING.md).
