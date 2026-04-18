@@ -1,0 +1,119 @@
+{
+  "baseline_service": "baseline_concise",
+  "candidate_service": "dflash_concise",
+  "totals": {
+    "baseline_wins": 0,
+    "candidate_wins": 1,
+    "ties": 3
+  },
+  "comparisons": [
+    {
+      "id": "qa_doc_audit",
+      "greedy_exact_match": false,
+      "greedy_similarity": 0.182,
+      "sampled_similarity": 0.1191,
+      "primary_judge_winner": "A",
+      "swapped_judge_winner_remapped": "tie",
+      "final_winner": "tie",
+      "primary_reason": "Answer A follows all instructions, including the word count limit and section requirements, providing a complete (though slightly truncated at the very end) remediation plan. Answer B fails significantly by cutting off mid-sentence in the final section, rendering it incomplete and unusable.",
+      "swapped_reason": "Both answers failed the critical constraint to 'finish cleanly' by cutting off mid-sentence in the final section. Both also struggled to stay under the 220-word limit while covering all three sections with sufficient density, resulting in incomplete remediation plans. Neither provided a fully usable output.",
+      "baseline_scores": {
+        "instruction_following": 6.5,
+        "correctness": 8.5,
+        "completeness": 6.5,
+        "usefulness": 7.0,
+        "clarity": 8.5
+      },
+      "candidate_scores": {
+        "instruction_following": 4.0,
+        "correctness": 8.0,
+        "completeness": 3.5,
+        "usefulness": 4.0,
+        "clarity": 8.0
+      },
+      "baseline_sampled_tokens": 320,
+      "candidate_sampled_tokens": 320
+    },
+    {
+      "id": "checkout_impl",
+      "greedy_exact_match": false,
+      "greedy_similarity": 0.177,
+      "sampled_similarity": 0.0372,
+      "primary_judge_winner": "B",
+      "swapped_judge_winner_remapped": "A",
+      "final_winner": "tie",
+      "primary_reason": "Answer B is complete and coherent, whereas Answer A cuts off mid-sentence at the end, failing to finish cleanly as explicitly requested. Both answers follow the word count and cover the required sections, but A's truncation makes it unusable.",
+      "swapped_reason": "Answer B provides a more robust state management strategy (useReducer) suitable for complex wizards and includes specific, high-value bug-prone areas relevant to CDN/Module environments (version mismatches, scoping). Answer A ends with a grammatically incomplete sentence ('if server-side rendering were'), failing the 'finish cleanly' instruction, and its bug-prone section is less specific to the technical constraints.",
+      "baseline_scores": {
+        "instruction_following": 7.0,
+        "correctness": 9.0,
+        "completeness": 7.0,
+        "usefulness": 7.0,
+        "clarity": 8.5
+      },
+      "candidate_scores": {
+        "instruction_following": 7.5,
+        "correctness": 8.5,
+        "completeness": 8.5,
+        "usefulness": 8.0,
+        "clarity": 8.0
+      },
+      "baseline_sampled_tokens": 320,
+      "candidate_sampled_tokens": 320
+    },
+    {
+      "id": "finance_prd",
+      "greedy_exact_match": false,
+      "greedy_similarity": 0.3067,
+      "sampled_similarity": 0.3454,
+      "primary_judge_winner": "A",
+      "swapped_judge_winner_remapped": "B",
+      "final_winner": "tie",
+      "primary_reason": "Answer A followed all instructions, including the word count limit and section requirements, and finished cleanly. Answer B failed the 'finish cleanly' constraint by ending with an incomplete sentence ('This MVP') and slightly exceeded the word count.",
+      "swapped_reason": "Answer A followed all instructions, including the word count limit and completing all sections. Answer B failed to complete the 'Milestones' section, cutting off mid-sentence, which violates the completeness requirement.",
+      "baseline_scores": {
+        "instruction_following": 8.0,
+        "correctness": 9.5,
+        "completeness": 7.5,
+        "usefulness": 8.0,
+        "clarity": 9.0
+      },
+      "candidate_scores": {
+        "instruction_following": 8.0,
+        "correctness": 9.5,
+        "completeness": 9.5,
+        "usefulness": 9.0,
+        "clarity": 8.5
+      },
+      "baseline_sampled_tokens": 320,
+      "candidate_sampled_tokens": 320
+    },
+    {
+      "id": "finance_architecture",
+      "greedy_exact_match": false,
+      "greedy_similarity": 0.2645,
+      "sampled_similarity": 0.1308,
+      "primary_judge_winner": "B",
+      "swapped_judge_winner_remapped": "B",
+      "final_winner": "B",
+      "primary_reason": "Answer B provides a more practical and coherent architecture. Answer A suggests using React Server Components (RSC) alongside Redux and IndexedDB for offline caching, which creates significant architectural friction and complexity for a standard PWA, as RSCs are server-bound and do not natively support the client-side state persistence patterns described. Answer B correctly pairs Redux with IndexedDB/LocalStorage and offers a more realistic error handling strategy (interceptors) and extension points (feature flags). Both answers met the word count and section requirements, but B's technical choices are more sound for the described use case.",
+      "swapped_reason": "Answer A strictly adheres to the 220-word limit while covering all required sections with concrete, practical details. Answer B exceeds the word limit and includes a potentially confusing architectural choice (React Server Components) for a client-heavy PWA without sufficient context, making it less implementation-oriented for this specific request.",
+      "baseline_scores": {
+        "instruction_following": 7.5,
+        "correctness": 7.0,
+        "completeness": 9.5,
+        "usefulness": 7.5,
+        "clarity": 8.5
+      },
+      "candidate_scores": {
+        "instruction_following": 10.0,
+        "correctness": 9.0,
+        "completeness": 9.5,
+        "usefulness": 9.0,
+        "clarity": 9.0
+      },
+      "baseline_sampled_tokens": 224,
+      "candidate_sampled_tokens": 219
+    }
+  ]
+}

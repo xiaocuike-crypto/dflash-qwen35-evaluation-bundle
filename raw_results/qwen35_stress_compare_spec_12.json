@@ -1,0 +1,115 @@
+{
+  "baseline_service": "baseline_stress",
+  "candidate_service": "dflash_spec_12",
+  "baseline_summary": {
+    "overall_passed": 17,
+    "overall_total": 21,
+    "by_task": {
+      "research_evidence_module": {
+        "kind": "code",
+        "passed": 2,
+        "total": 3,
+        "length_finishes": 0,
+        "avg_latency_sec": 23.513
+      },
+      "finance_ledger_module": {
+        "kind": "code",
+        "passed": 3,
+        "total": 3,
+        "length_finishes": 0,
+        "avg_latency_sec": 23.534
+      },
+      "qa_audit_json": {
+        "kind": "structured",
+        "passed": 3,
+        "total": 3,
+        "length_finishes": 0,
+        "avg_latency_sec": 7.835
+      },
+      "checkout_plan_json": {
+        "kind": "structured",
+        "passed": 1,
+        "total": 3,
+        "length_finishes": 2,
+        "avg_latency_sec": 8.26
+      },
+      "finance_prd_json": {
+        "kind": "structured",
+        "passed": 3,
+        "total": 3,
+        "length_finishes": 0,
+        "avg_latency_sec": 9.152
+      },
+      "finance_architecture_json": {
+        "kind": "structured",
+        "passed": 3,
+        "total": 3,
+        "length_finishes": 0,
+        "avg_latency_sec": 7.379
+      },
+      "checkout_pricing_module": {
+        "kind": "code",
+        "passed": 2,
+        "total": 3,
+        "length_finishes": 0,
+        "avg_latency_sec": 14.583
+      }
+    }
+  },
+  "candidate_summary": {
+    "overall_passed": 16,
+    "overall_total": 21,
+    "by_task": {
+      "qa_audit_json": {
+        "kind": "structured",
+        "passed": 3,
+        "total": 3,
+        "length_finishes": 0,
+        "avg_latency_sec": 4.779
+      },
+      "research_evidence_module": {
+        "kind": "code",
+        "passed": 1,
+        "total": 3,
+        "length_finishes": 0,
+        "avg_latency_sec": 5.83
+      },
+      "finance_ledger_module": {
+        "kind": "code",
+        "passed": 3,
+        "total": 3,
+        "length_finishes": 0,
+        "avg_latency_sec": 6.434
+      },
+      "checkout_plan_json": {
+        "kind": "structured",
+        "passed": 1,
+        "total": 3,
+        "length_finishes": 2,
+        "avg_latency_sec": 5.33
+      },
+      "finance_prd_json": {
+        "kind": "structured",
+        "passed": 3,
+        "total": 3,
+        "length_finishes": 0,
+        "avg_latency_sec": 5.543
+      },
+      "finance_architecture_json": {
+        "kind": "structured",
+        "passed": 3,
+        "total": 3,
+        "length_finishes": 0,
+        "avg_latency_sec": 4.989
+      },
+      "checkout_pricing_module": {
+        "kind": "code",
+        "passed": 2,
+        "total": 3,
+        "length_finishes": 0,
+        "avg_latency_sec": 3.792
+      }
+    }
+  },
+  "cross_service_exact_matches": 0
+}

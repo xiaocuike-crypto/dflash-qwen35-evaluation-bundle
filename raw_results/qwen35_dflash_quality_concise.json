@@ -1,0 +1,113 @@
+{
+  "service": "dflash_concise",
+  "base_url": "http://127.0.0.1:8001/v1",
+  "model": "MiniMax-M2.5",
+  "seed": 20260417,
+  "concise": true,
+  "cases": [
+    {
+      "id": "qa_doc_audit",
+      "prompt": "You are a senior delivery QA reviewer. A project team has prepared a market-research and competitive-analysis delivery package with these artifacts: docs/PRD.md, docs/ARCHITECTURE.md, docs/RESEARCH_PLAN.md, docs/SOURCES.md, README.md, and index.html. Produce a practical review with three sections: (1) the 5 most likely weak or missing deliverables, (2) how to verify each issue, and (3) a prioritized remediation plan. Be concrete and avoid generic advice. Keep the entire answer under 220 words, but still cover every requested section. Be dense, concrete, and finish cleanly.",
+      "greedy": {
+        "text": "**1. Likely Weak/Missing Deliverables**\n1. **Data Traceability Matrix:** `SOURCES.md` likely lacks direct links between raw data points and specific PRD claims.\n2. **Competitor Feature Gap Analysis:** `RESEARCH_PLAN.md` often misses a structured comparison table against top 3 rivals.\n3. **Methodology Validation:** No evidence of sample size justification or bias mitigation in the research plan.\n4. **Visual Synthesis:** `index.html` probably lacks interactive charts, relying on static text instead of data visualization.\n5. **Risk Assessment:** `ARCHITECTURE.md` fails to map research findings to technical feasibility risks.\n\n**2. Verification Steps**\n*   **Traceability:** Cross-reference every `PRD.md` requirement with a timestamped URL in `SOURCES.md`; flag any unlinked assertions.\n*   **Gap Analysis:** Search `RESEARCH_PLAN.md` for a matrix comparing \"Our Features\" vs. \"Competitor X/Y/Z\"; verify column completeness.\n*   **Validation:** Check `RESEARCH_PLAN.md` for explicit N-values and confidence intervals; reject if anecdotal.\n*   **Visualization:** Open `index.html` in a browser; confirm presence of dynamic charts (e.g., D3.js) rather than screenshots.\n*   **Risk Mapping:** Scan `ARCHITECTURE.md` for a \"Research-to-Risk\" section linking market constraints to architectural decisions.\n\n**3. Prioritized Remediation Plan**\n1. **Critical:** Update `",
+        "usage": {
+          "prompt_tokens": 147,
+          "total_tokens": 467,
+          "completion_tokens": 320,
+          "prompt_tokens_details": null
+        },
+        "latency_sec": 4.992,
+        "finish_reason": "length"
+      },
+      "sampled_default_seeded": {
+        "text": "**1. Likely Weak/Missing Deliverables**\n1.  **Source Audit Trail:** `SOURCES.md` lacks direct URLs or archive links, making verification impossible.\n2.  **Methodology Gaps:** `RESEARCH_PLAN.md` omits specific sampling sizes or exclusion criteria for competitors.\n3.  **Gap Analysis Matrix:** No artifact explicitly maps PRD requirements against competitor feature parity.\n4.  **Data Freshness:** `index.html` dashboard displays cached data without visible \"last updated\" timestamps.\n5.  **Assumption Log:** `ARCHITECTURE.md` lists technical constraints but misses business assumptions driving market fit.\n\n**2. Verification Steps**\n*   **Audit:** Click 10 random links in `SOURCES.md`; flag any 404s or paywalled content without proof of access.\n*   **Traceability:** Cross-reference `RESEARCH_PLAN.md` sampling numbers against raw data rows in the HTML export.\n*   **Gap Check:** Search `PRD.md` for \"Must-have\" items; verify each has a corresponding competitor status in `index.html`.\n*   **Timestamps:** Inspect `index.html` source code for `data-last-updated` attributes; check server logs if missing.\n*   **Assumption Review:** Scan `ARCHITECTURE.md` for \"Assumption\" tags; confirm each has a risk rating and validation date.\n\n**3. Prioritized Remediation Plan**\n1.  **Critical (Day 1):** Fix",
+        "usage": {
+          "prompt_tokens": 147,
+          "total_tokens": 467,
+          "completion_tokens": 320,
+          "prompt_tokens_details": null
+        },
+        "latency_sec": 4.977,
+        "finish_reason": "length"
+      }
+    },
+    {
+      "id": "checkout_impl",
+      "prompt": "You are the lead frontend engineer for a browser-only e-commerce checkout wizard. The app must run with React via CDN plus vanilla JS modules, with no Node.js APIs. It needs three steps: cart, address plus payment, and order confirmation with invoice preview. Write an implementation plan that covers component boundaries, state management, validation rules, failure states, key data structures, and the most bug-prone areas. Keep the entire answer under 220 words, but still cover every requested section. Be dense, concrete, and finish cleanly.",
+      "greedy": {
+        "text": "**Component Boundaries**: `CartStep` (item list, totals), `DetailsStep` (address form, payment inputs), `ConfirmStep` (read-only summary, invoice PDF preview). All wrapped in a `Wizard` controller managing step transitions.\n\n**State Management**: Use a single `useReducer` hook for the global `checkoutState` object. Actions include `UPDATE_CART`, `SET_ADDRESS`, `VALIDATE_PAYMENT`, and `SUBMIT_ORDER`. Persist state to `localStorage` on every change to survive reloads.\n\n**Validation Rules**: Enforce strict regex for email/phone; require non-empty address fields; validate card numbers via Luhn algorithm and expiry dates. Block step progression until all current-step fields pass validation.\n\n**Failure States**: Implement a global `ErrorBoundary` for JS crashes. For API failures (simulated via `fetch`), display inline error messages and a retry button. If payment fails, revert to the payment step with pre-filled data.\n\n**Key Data Structures**: `CartItem` (id, qty, price), `UserAddress` (street, city, zip), `PaymentToken` (masked card, expiry), and `OrderSummary` (final total, tax, shipping).\n\n**Bug-Prone Areas**: Race conditions during rapid form edits; floating-point math errors in tax calculations (use integer cents); `localStorage` quota limits on large carts; and step navigation bypassing validation logic. Ensure strict type checking on all reducer inputs to prevent state corruption.",
+        "usage": {
+          "prompt_tokens": 121,
+          "total_tokens": 429,
+          "completion_tokens": 308,
+          "prompt_tokens_details": null
+        },
+        "latency_sec": 5.345,
+        "finish_reason": "stop"
+      },
+      "sampled_default_seeded": {
+        "text": "**Architecture**: Load React 18, ReactDOM, and Babel standalone via CDN. Use ES modules in `<script type=\"module\">` to define three functional components: `CartStep`, `CheckoutStep`, and `ConfirmationStep`.\n\n**State Management**: Implement a custom `useWizard` hook holding `currentStep`, `cartData`, `shippingInfo`, and `paymentToken`. Persist state in `localStorage` to survive refreshes.\n\n**Component Boundaries**: `CartStep` renders line items with quantity controls. `CheckoutStep` splits into two sub-sections: address forms (validated against regex) and payment inputs (mocked tokenization). `ConfirmationStep` displays a static invoice preview and a \"Print\" button.\n\n**Validation Rules**: Enforce strict schema: email format, required address fields, and valid card regex. Show inline red error messages; disable the \"Next\" button until valid.\n\n**Failure States**: Wrap API calls (mocked via `fetch`) in `try/catch`. On network failure, display a toast notification and revert to the previous step without losing form data.\n\n**Data Structures**: Maintain a normalized `Order` object: `{ id: string, items: Item[], total: number, customer: Address, payment: PaymentDetails }`.\n\n**Bug-Prone Areas**: 1) Race conditions when rapid-clicking \"Next\" before validation resolves; 2) `localStorage` quota limits on large carts; 3) Currency formatting inconsistencies across locales; 4) React hydration mismatches if server-side rendering were",
+        "usage": {
+          "prompt_tokens": 121,
+          "total_tokens": 441,
+          "completion_tokens": 320,
+          "prompt_tokens_details": null
+        },
+        "latency_sec": 5.416,
+        "finish_reason": "length"
+      }
+    },
+    {
+      "id": "finance_prd",
+      "prompt": "You are a product manager writing an MVP PRD for a personal finance management system. The MVP should cover expense and income tracking, budget categories, monthly reports, account overview, reminders, and basic export. Produce a concise but complete PRD with target users, core scenarios, MVP scope, non-functional requirements, risks, and milestones. Keep the entire answer under 220 words, but still cover every requested section. Be dense, concrete, and finish cleanly.",
+      "greedy": {
+        "text": "**Product:** FinTrack MVP\n**Target Users:** Individuals seeking manual control over personal cash flow without complex automation.\n\n**Core Scenarios:** Users log daily transactions (income/expense) via mobile; set monthly category budgets; view real-time account balances; receive low-balance alerts; and generate monthly PDF summaries.\n\n**MVP Scope:**\n*   **Tracking:** Manual entry for income/expenses with date, amount, and category.\n*   **Budgeting:** Pre-defined categories with monthly limits and progress bars.\n*   **Overview:** Dashboard showing total balance, net cash flow, and category spend.\n*   **Reports:** Monthly visual summary (bar charts) and CSV/PDF export.\n*   **Reminders:** Push notifications for budget thresholds and bill due dates.\n*   *Excluded:* Bank syncing, investment tracking, multi-currency support.\n\n**Non-Functional Requirements:**\n*   **Security:** End-to-end encryption; local data storage with optional cloud backup.\n*   **Performance:** <2s load time for dashboard; offline-first capability.\n*   **Compatibility:** iOS and Android native apps.\n\n**Risks:**\n*   User churn due to manual entry friction.\n*   Data loss if local backup fails.\n*   Privacy concerns regarding financial data.\n\n**Milestones:**\n1.  **Week 1-2:** Database schema and UI wireframes.\n2.  **Week 3-6:** Core transaction and budget logic development.\n3.  **Week ",
+        "usage": {
+          "prompt_tokens": 106,
+          "total_tokens": 426,
+          "completion_tokens": 320,
+          "prompt_tokens_details": null
+        },
+        "latency_sec": 4.463,
+        "finish_reason": "length"
+      },
+      "sampled_default_seeded": {
+        "text": "**Product:** FinTrack MVP\n**Target Users:** Individuals seeking manual control over personal cash flow without complex automation.\n\n**Core Scenarios:** Users log daily transactions (income/expense), assign budget categories, set monthly limits, and receive SMS/email alerts upon nearing thresholds. Users review a monthly dashboard and export data for tax filing.\n\n**MVP Scope:**\n*   **Transactions:** Manual entry with date, amount, type, and category.\n*   **Budgeting:** Predefined categories with monthly caps; visual progress bars.\n*   **Overview:** Real-time balance summary across linked accounts (manual sync).\n*   **Reports:** Monthly spending breakdown by category.\n*   **Reminders:** Push/SMS alerts at 80% and 100% budget usage.\n*   **Export:** CSV download of transaction history.\n\n**Non-Functional Requirements:** 99.9% uptime; <2s load time for dashboards; AES-256 encryption for all data; GDPR compliance.\n\n**Risks:** User adoption friction due to manual entry; potential data loss if sync fails. Mitigation: Intuitive UI and local caching.\n\n**Milestones:**\n*   **Week 4:** Core transaction engine & database schema complete.\n*   **Week 8:** Budget logic, alerts, and reporting UI finished.\n*   **Week 10:** Security audit, beta testing, and export feature.\n*   **Week 12:** Public launch on iOS/Android.\n\nThis MVP",
+        "usage": {
+          "prompt_tokens": 106,
+          "total_tokens": 426,
+          "completion_tokens": 320,
+          "prompt_tokens_details": null
+        },
+        "latency_sec": 4.71,
+        "finish_reason": "length"
+      }
+    },
+    {
+      "id": "finance_architecture",
+      "prompt": "You are a software architect designing a browser-based personal finance management web app from an existing PRD. Provide a practical architecture proposal covering module boundaries, data flow, client-side storage strategy, charting and form constraints, error handling, and extension points for future features. Keep it implementation-oriented. Keep the entire answer under 220 words, but still cover every requested section. Be dense, concrete, and finish cleanly.",
+      "greedy": {
+        "text": "Adopt a modular monolith with clear boundaries: `Auth`, `Transactions`, `Budgets`, and `Reports`. Use a React frontend with TypeScript, enforcing strict interfaces via Zod for form validation and API contracts. Data flows through a Redux Toolkit store, syncing with a Node.js/Express backend via REST; optimistic updates ensure UI responsiveness.\n\nFor client-side storage, implement IndexedDB via Dexie.js to cache transactions and budgets, enabling offline-first capabilities with background sync queues. Charting relies on Recharts for declarative, responsive visualizations, while form constraints utilize React Hook Form with Zod schemas to prevent invalid submissions before network calls.\n\nError handling employs a global Axios interceptor to catch 4xx/5xx responses, triggering toast notifications and retry logic for transient failures, while logging critical errors to Sentry. Future extension points include a plugin system for third-party bank connectors (Open Banking API) and a webhook listener for real-time market data. The architecture prioritizes type safety, offline resilience, and decoupled modules to facilitate scaling without refactoring core logic.",
+        "usage": {
+          "prompt_tokens": 97,
+          "total_tokens": 312,
+          "completion_tokens": 215,
+          "prompt_tokens_details": null
+        },
+        "latency_sec": 4.588,
+        "finish_reason": "stop"
+      },
+      "sampled_default_seeded": {
+        "text": "Adopt a modular monolith with distinct boundaries: `Auth`, `Transactions`, `Budgets`, `Reports`, and `Settings`. Data flows via a central Redux store, syncing client state to a RESTful API with optimistic updates. Client-side storage utilizes IndexedDB for offline-first transaction caching and LocalStorage for lightweight UI preferences, ensuring resilience against network failures.\n\nFor visualization, integrate a headless charting library (e.g., Recharts) wrapped in strict TypeScript interfaces to enforce data schemas. Implement form constraints using Zod for runtime validation, preventing invalid data entry before API submission. Error handling employs a global interceptor that categorizes failures (network, auth, validation), triggering specific UI toasts and fallback states without crashing the app.\n\nDesign extension points via a plugin architecture: define `TransactionParser` and `ReportWidget` interfaces allowing third-party or future internal modules to inject custom logic without modifying core code. Use feature flags to toggle these extensions safely. This structure ensures scalability, maintainability, and a robust user experience while keeping the codebase tightly coupled to the PRD requirements.",
+        "usage": {
+          "prompt_tokens": 97,
+          "total_tokens": 316,
+          "completion_tokens": 219,
+          "prompt_tokens_details": null
+        },
+        "latency_sec": 4.625,
+        "finish_reason": "stop"
+      }
+    }
+  ]
+}

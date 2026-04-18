@@ -1,0 +1,313 @@
+{
+  "service": "candidate_phase_b",
+  "base_url": "http://127.0.0.1:8000/v1",
+  "model": "MiniMax-M2.5",
+  "seed": 20260417,
+  "structured_tasks": [
+    {
+      "id": "qa_audit_json",
+      "default": {
+        "text": "{\n  \"gaps\": [\n    {\n      \"artifact\": \"docs/PRD.md\",\n      \"issue\": \"Missing user persona definitions\",\n      \"verification\": \"Check section 2.1 for persona tables\",\n      \"priority\": \"P0\"\n    },\n    {\n      \"artifact\": \"docs/SOURCES.md\",\n      \"issue\": \"No primary data collection dates\",\n      \"verification\": \"Verify timestamp columns in source list\",\n      \"priority\": \"P1\"\n    },\n    {\n      \"artifact\": \"index.html\",\n      \"issue\": \"Broken links to research charts\",\n      \"verification\": \"Run link validator on report dashboard\",\n      \"priority\": \"P0\"\n    },\n    {\n      \"artifact\": \"docs/ARCHITECTURE.md\",\n      \"issue\": \"Undefined data pipeline schema\",\n      \"verification\": \"Inspect data flow diagram for field types\",\n      \"priority\": \"P1\"\n    },\n    {\n      \"artifact\": \"docs/RESEARCH_PLAN.md\",\n      \"issue\": \"Lack of sample size justification\",\n      \"verification\": \"Review statistical power analysis section\",\n      \"priority\": \"P2\"\n    }\n  ],\n  \"remediation_order\": [\n    \"docs/PRD.md\",\n    \"index.html\",\n    \"docs/SOURCES.md\",\n    \"docs/ARCHITECTURE.md\",\n    \"docs/RESEARCH_PLAN.md\"\n  ]\n}",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 186,
+          "total_tokens": 517,
+          "completion_tokens": 331,
+          "prompt_tokens_details": null
+        },
+        "latency_sec": 3.164,
+        "validation": {
+          "passed": true,
+          "errors": [],
+          "parse_ok": true
+        }
+      },
+      "greedy_1": {
+        "text": "{\n  \"gaps\": [\n    {\n      \"artifact\": \"docs/PRD.md\",\n      \"issue\": \"Missing success metrics definition\",\n      \"verification\": \"Check for KPI section in PRD\",\n      \"priority\": \"P0\"\n    },\n    {\n      \"artifact\": \"docs/ARCHITECTURE.md\",\n      \"issue\": \"No data flow diagrams included\",\n      \"verification\": \"Search for .png or .svg references\",\n      \"priority\": \"P1\"\n    },\n    {\n      \"artifact\": \"docs/SOURCES.md\",\n      \"issue\": \"Outdated citation dates\",\n      \"verification\": \"Compare source dates against current year\",\n      \"priority\": \"P1\"\n    },\n    {\n      \"artifact\": \"index.html\",\n      \"issue\": \"Broken navigation links\",\n      \"verification\": \"Run link checker on local build\",\n      \"priority\": \"P0\"\n    },\n    {\n      \"artifact\": \"docs/RESEARCH_PLAN.md\",\n      \"issue\": \"Undefined stakeholder roles\",\n      \"verification\": \"Review RACI matrix section\",\n      \"priority\": \"P2\"\n    }\n  ],\n  \"remediation_order\": [\n    \"Fix index.html navigation links\",\n    \"Add success metrics to PRD\",\n    \"Update citation dates in SOURCES.md\",\n    \"Insert data flow diagrams in ARCHITECTURE.md\",\n    \"Define stakeholder roles in RESEARCH_PLAN.md\"\n  ]\n}",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 186,
+          "total_tokens": 527,
+          "completion_tokens": 341,
+          "prompt_tokens_details": null
+        },
+        "latency_sec": 2.639,
+        "validation": {
+          "passed": true,
+          "errors": [],
+          "parse_ok": true
+        }
+      },
+      "greedy_2": {
+        "text": "{\n  \"gaps\": [\n    {\n      \"artifact\": \"docs/PRD.md\",\n      \"issue\": \"Missing success metrics definition\",\n      \"verification\": \"Check for KPI section in PRD\",\n      \"priority\": \"P0\"\n    },\n    {\n      \"artifact\": \"docs/ARCHITECTURE.md\",\n      \"issue\": \"No data flow diagrams included\",\n      \"verification\": \"Search for .png or .svg references\",\n      \"priority\": \"P1\"\n    },\n    {\n      \"artifact\": \"docs/SOURCES.md\",\n      \"issue\": \"Outdated citation dates\",\n      \"verification\": \"Compare source dates against current year\",\n      \"priority\": \"P1\"\n    },\n    {\n      \"artifact\": \"index.html\",\n      \"issue\": \"Broken navigation links\",\n      \"verification\": \"Run link checker on local build\",\n      \"priority\": \"P0\"\n    },\n    {\n      \"artifact\": \"docs/RESEARCH_PLAN.md\",\n      \"issue\": \"Undefined stakeholder roles\",\n      \"verification\": \"Review RACI matrix section\",\n      \"priority\": \"P2\"\n    }\n  ],\n  \"remediation_order\": [\n    \"Fix index.html navigation links\",\n    \"Add success metrics to PRD\",\n    \"Update citation dates in SOURCES.md\",\n    \"Insert data flow diagrams in ARCHITECTURE.md\",\n    \"Define stakeholder roles in RESEARCH_PLAN.md\"\n  ]\n}",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 186,
+          "total_tokens": 527,
+          "completion_tokens": 341,
+          "prompt_tokens_details": null
+        },
+        "latency_sec": 2.615,
+        "validation": {
+          "passed": true,
+          "errors": [],
+          "parse_ok": true
+        }
+      }
+    },
+    {
+      "id": "checkout_plan_json",
+      "default": {
+        "text": "{\n  \"components\": [\n    {\n      \"name\": \"CartReview\",\n      \"responsibility\": \"Displays selected items, calculates totals, and manages step navigation to address input.\"\n    },\n    {\n      \"name\": \"CheckoutForm\",\n      \"responsibility\": \"Collects shipping address and payment details with real-time validation.\"\n    },\n    {\n      \"name\": \"OrderConfirmation\",\n      \"responsibility\": \"Generates invoice preview and displays success message with order ID.\"\n    }\n  ],\n  \"state_fields\": [\n    \"cartItems\",\n    \"shippingAddress\",\n    \"paymentDetails\",\n    \"currentStep\",\n    \"isProcessing\",\n    \"orderSummary\"\n  ],\n  \"validations\": [\n    \"Shipping address fields must not be empty\",\n    \"Email format must be valid\",\n    \"Credit card number must pass Luhn algorithm\",\n    \"Expiration date must be in the future\",\n    \"Cart total must be greater than zero\"\n  ],\n  \"failure_states\": [\n    \"Network timeout during payment submission\",\n    \"Invalid credit card decline\",\n    \"Inventory stock mismatch between cart and server\",\n    \"Address verification service (AVS) failure\"\n  ],\n  \"bug_prone_areas\": [\n    \"State synchronization between CDN-loaded React components\",\n    \"Floating point arithmetic errors in total calculation\",\n    \"Race conditions during rapid step navigation\",\n    \"Handling of uncaught exceptions in vanilla JS modules\"\n  ]\n}",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 176,
+          "total_tokens": 511,
+          "completion_tokens": 335,
+          "prompt_tokens_details": null
+        },
+        "latency_sec": 3.407,
+        "validation": {
+          "passed": true,
+          "errors": [],
+          "parse_ok": true
+        }
+      },
+      "greedy_1": {
+        "text": "{\n  \"components\": [\n    {\n      \"name\": \"CartSummary\",\n      \"responsibility\": \"Displays selected items, calculates totals, and allows quantity adjustments before checkout.\"\n    },\n    {\n      \"name\": \"CheckoutForm\",\n      \"responsibility\": \"Collects shipping address and payment details with real-time validation.\"\n    },\n    {\n      \"name\": \"OrderConfirmation\",\n      \"responsibility\": \"Renders the final invoice preview and success message upon successful submission.\"\n    }\n  ],\n  \"state_fields\": [\n    \"cartItems\",\n    \"shippingAddress\",\n    \"paymentDetails\",\n    \"currentStep\",\n    \"isProcessing\",\n    \"orderSummary\"\n  ],\n  \"validations\": [\n    \"Email format verification for contact field\",\n    \"Credit card number Luhn algorithm check\",\n    \"Required field presence for all address components\",\n    \"Minimum cart total threshold check\",\n    \"Expiry date validation ensuring future date\"\n  ],\n  \"failure_states\": [\n    \"Network timeout during payment gateway handshake\",\n    \"Invalid credit card number rejection\",\n    \"Address not found in geolocation service\",\n    \"Session expiration during multi-step process\"\n  ],\n  \"bug_prone_areas\": [\n    \"Race conditions when updating cart totals during rapid quantity changes\",\n    \"State desynchronization between local storage and React state on page reload\",\n    \"Floating point precision errors in currency calculations\",\n    \"Unhandled promise rejections in asynchronous payment API calls\"\n  ]\n}",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 176,
+          "total_tokens": 518,
+          "completion_tokens": 342,
+          "prompt_tokens_details": null
+        },
+        "latency_sec": 3.937,
+        "validation": {
+          "passed": true,
+          "errors": [],
+          "parse_ok": true
+        }
+      },
+      "greedy_2": {
+        "text": "{\n  \"components\": [\n    {\n      \"name\": \"CartSummary\",\n      \"responsibility\": \"Displays selected items, calculates totals, and allows quantity adjustments before checkout.\"\n    },\n    {\n      \"name\": \"CheckoutForm\",\n      \"responsibility\": \"Collects shipping address and payment details with real-time validation.\"\n    },\n    {\n      \"name\": \"OrderConfirmation\",\n      \"responsibility\": \"Renders the final invoice preview and success message upon successful submission.\"\n    }\n  ],\n  \"state_fields\": [\n    \"cartItems\",\n    \"shippingAddress\",\n    \"paymentDetails\",\n    \"currentStep\",\n    \"isProcessing\",\n    \"orderSummary\"\n  ],\n  \"validations\": [\n    \"Email format verification for contact field\",\n    \"Credit card number Luhn algorithm check\",\n    \"Required field presence for all address components\",\n    \"Minimum cart total threshold check\",\n    \"Expiry date validation ensuring future date\"\n  ],\n  \"failure_states\": [\n    \"Network timeout during payment gateway handshake\",\n    \"Invalid credit card number rejection\",\n    \"Address not found in geolocation service\",\n    \"Session expiration during multi-step process\"\n  ],\n  \"bug_prone_areas\": [\n    \"Race conditions when updating cart totals during rapid quantity changes\",\n    \"State desynchronization between local storage and React state on page reload\",\n    \"Floating point precision errors in currency calculations\",\n    \"Unhandled promise rejections in asynchronous payment API calls\"\n  ]\n}",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 176,
+          "total_tokens": 518,
+          "completion_tokens": 342,
+          "prompt_tokens_details": null
+        },
+        "latency_sec": 3.932,
+        "validation": {
+          "passed": true,
+          "errors": [],
+          "parse_ok": true
+        }
+      }
+    },
+    {
+      "id": "finance_prd_json",
+      "default": {
+        "text": "{\n  \"target_users\": [\"Individuals seeking basic financial control\", \"Freelancers managing irregular income\", \"Young adults learning budgeting habits\"],\n  \"core_scenarios\": [\"Recording daily expenses and income instantly\", \"Setting monthly spending limits by category\", \"Reviewing financial health via monthly summaries\"],\n  \"mvp_scope\": {\n    \"tracking\": [\"Manual entry of transactions with date and amount\", \"Categorization of income and expense items\"],\n    \"budgets\": [\"Creation of category-specific monthly limits\", \"Visual progress bars for budget utilization\"],\n    \"reports\": [\"Monthly summary of total income vs expenses\", \"Category-wise spending breakdown charts\"],\n    \"overview\": [\"Dashboard showing current balance across accounts\", \"Recent transaction list with filtering\"],\n    \"reminders\": [\"Push notifications for budget threshold breaches\", \"Scheduled alerts for recurring bill due dates\"],\n    \"export\": [\"Download transaction history as CSV file\", \"Export monthly reports as PDF\"]\n  },\n  \"non_functional_requirements\": [\"Data encryption at rest and in transit\", \"Sub-second load times for dashboard\", \"Offline mode for transaction entry\", \"99.9% uptime availability\"],\n  \"risks\": [\"User adoption drop due to manual entry friction\", \"Data loss from local cache corruption\", \"Third-party notification service outages\"],\n  \"milestones\": [\"Complete core transaction tracking module\", \"Launch beta with budget and report features\", \"Release public version with export capabilities\"]\n}",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 243,
+          "total_tokens": 554,
+          "completion_tokens": 311,
+          "prompt_tokens_details": null
+        },
+        "latency_sec": 4.507,
+        "validation": {
+          "passed": true,
+          "errors": [],
+          "parse_ok": true
+        }
+      },
+      "greedy_1": {
+        "text": "{\n  \"target_users\": [\"Individuals managing personal savings\", \"Freelancers tracking irregular income\", \"Students on tight budgets\"],\n  \"core_scenarios\": [\"User logs daily coffee expense and assigns category\", \"User sets monthly rent budget and receives overspending alert\", \"User generates and exports monthly spending report\"],\n  \"mvp_scope\": {\n    \"tracking\": [\"Manual entry of income and expenses with date and amount\", \"Categorization of transactions via predefined tags\"],\n    \"budgets\": [\"Set monthly limits per category\", \"Visual progress bars for budget utilization\"],\n    \"reports\": [\"Monthly summary of total income vs expenses\", \"Category-wise spending breakdown charts\"],\n    \"overview\": [\"Dashboard showing current balance across all accounts\", \"Recent transaction list with quick filters\"],\n    \"reminders\": [\"Push notifications for upcoming bill due dates\", \"Alerts when budget limit is reached\"],\n    \"export\": [\"Download transaction history as CSV\", \"Export monthly reports as PDF\"]\n  },\n  \"non_functional_requirements\": [\"Data encryption at rest and in transit\", \"Sub-second load time for dashboard\", \"Offline mode for transaction entry\", \"99.9% uptime availability\"],\n  \"risks\": [\"User adoption drops due to manual entry friction\", \"Data loss during sync conflicts\", \"Privacy concerns with financial data storage\"],\n  \"milestones\": [\"Complete database schema and authentication\", \"Launch beta with tracking and budget features\", \"Release public version with reports and export\"]\n}",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 243,
+          "total_tokens": 560,
+          "completion_tokens": 317,
+          "prompt_tokens_details": null
+        },
+        "latency_sec": 4.328,
+        "validation": {
+          "passed": true,
+          "errors": [],
+          "parse_ok": true
+        }
+      },
+      "greedy_2": {
+        "text": "{\n  \"target_users\": [\"Individuals managing personal savings\", \"Freelancers tracking irregular income\", \"Students on tight budgets\"],\n  \"core_scenarios\": [\"User logs daily coffee expense and assigns category\", \"User sets monthly rent budget and receives overspending alert\", \"User generates and exports monthly spending report\"],\n  \"mvp_scope\": {\n    \"tracking\": [\"Manual entry of income and expenses with date and amount\", \"Categorization of transactions via predefined tags\"],\n    \"budgets\": [\"Set monthly limits per category\", \"Visual progress bars for budget utilization\"],\n    \"reports\": [\"Monthly summary of total income vs expenses\", \"Category-wise spending breakdown charts\"],\n    \"overview\": [\"Dashboard showing current balance across all accounts\", \"Recent transaction list with quick filters\"],\n    \"reminders\": [\"Push notifications for upcoming bill due dates\", \"Alerts when budget limit is reached\"],\n    \"export\": [\"Download transaction history as CSV\", \"Export monthly reports as PDF\"]\n  },\n  \"non_functional_requirements\": [\"Data encryption at rest and in transit\", \"Sub-second load time for dashboard\", \"Offline mode for transaction entry\", \"99.9% uptime availability\"],\n  \"risks\": [\"User adoption drops due to manual entry friction\", \"Data loss during sync conflicts\", \"Privacy concerns with financial data storage\"],\n  \"milestones\": [\"Complete database schema and authentication\", \"Launch beta with tracking and budget features\", \"Release public version with reports and export\"]\n}",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 243,
+          "total_tokens": 560,
+          "completion_tokens": 317,
+          "prompt_tokens_details": null
+        },
+        "latency_sec": 4.151,
+        "validation": {
+          "passed": true,
+          "errors": [],
+          "parse_ok": true
+        }
+      }
+    },
+    {
+      "id": "finance_architecture_json",
+      "default": {
+        "text": "{\n  \"modules\": [\n    {\"name\": \"Transaction Manager\", \"role\": \"CRUD operations for income and expenses\"},\n    {\"name\": \"Budget Engine\", \"role\": \"Category limits and spending alerts\"},\n    {\"name\": \"Dashboard Renderer\", \"role\": \"Visual summaries and KPI widgets\"},\n    {\"name\": \"Data Sync Service\", \"role\": \"Cloud backup and multi-device consistency\"}\n  ],\n  \"data_flow\": [\n    \"User inputs form data\",\n    \"Validator checks constraints\",\n    \"Store updates local index\",\n    \"Sync service queues changes\",\n    \"Dashboard re-renders views\"\n  ],\n  \"storage\": {\n    \"offline_store\": \"IndexedDB with schema versioning\",\n    \"preferences\": \"localStorage for theme and currency\",\n    \"sync_strategy\": \"Conflict-free replicated data types\"\n  },\n  \"charts\": \"D3.js for custom interactive financial graphs\",\n  \"forms\": \"HTML5 validation with custom regex for amounts\",\n  \"error_handling\": [\n    \"Graceful degradation on network loss\",\n    \"User-friendly toast notifications\",\n    \"Automatic retry with exponential backoff\"\n  ],\n  \"extension_points\": [\n    \"Custom category definitions\",\n    \"Third-party bank connectors\",\n    \"Export format plugins\"\n  ]\n}",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 215,
+          "total_tokens": 508,
+          "completion_tokens": 293,
+          "prompt_tokens_details": null
+        },
+        "latency_sec": 3.113,
+        "validation": {
+          "passed": true,
+          "errors": [],
+          "parse_ok": true
+        }
+      },
+      "greedy_1": {
+        "text": "{\n  \"modules\": [\n    {\"name\": \"TransactionManager\", \"role\": \"Handles CRUD operations for income and expenses\"},\n    {\"name\": \"BudgetController\", \"role\": \"Manages budget limits and category allocations\"},\n    {\"name\": \"ReportEngine\", \"role\": \"Generates financial summaries and visualizations\"},\n    {\"name\": \"SyncService\", \"role\": \"Manages data synchronization with remote backend\"}\n  ],\n  \"data_flow\": [\n    \"User input triggers form validation\",\n    \"Validated data writes to local IndexedDB\",\n    \"SyncService queues changes for background upload\",\n    \"ReportEngine queries local store for chart rendering\",\n    \"UI updates via reactive state management\"\n  ],\n  \"storage\": {\n    \"offline_store\": \"IndexedDB with object stores for transactions and budgets\",\n    \"preferences\": \"LocalStorage for theme and currency settings\",\n    \"sync_strategy\": \"Optimistic UI updates with conflict resolution on reconnect\"\n  },\n  \"charts\": \"Chart.js for interactive bar and line visualizations\",\n  \"forms\": \"HTML5 validation with custom regex for currency and date formats\",\n  \"error_handling\": [\n    \"Display inline toast notifications for validation failures\",\n    \"Retry logic with exponential backoff for network errors\",\n    \"Fallback to cached data when API requests timeout\"\n  ],\n  \"extension_points\": [\n    \"Custom currency formatter interface\",\n    \"Plugin system for third-party data importers\",\n    \"Webhook trigger for external accounting software\"\n  ]\n}",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 215,
+          "total_tokens": 554,
+          "completion_tokens": 339,
+          "prompt_tokens_details": null
+        },
+        "latency_sec": 3.819,
+        "validation": {
+          "passed": true,
+          "errors": [],
+          "parse_ok": true
+        }
+      },
+      "greedy_2": {
+        "text": "{\n  \"modules\": [\n    {\"name\": \"TransactionManager\", \"role\": \"Handles CRUD operations for income and expenses\"},\n    {\"name\": \"BudgetController\", \"role\": \"Manages budget limits and category allocations\"},\n    {\"name\": \"ReportEngine\", \"role\": \"Generates financial summaries and visualizations\"},\n    {\"name\": \"SyncService\", \"role\": \"Manages data synchronization with remote backend\"}\n  ],\n  \"data_flow\": [\n    \"User input triggers form validation\",\n    \"Validated data writes to local IndexedDB\",\n    \"SyncService queues changes for background upload\",\n    \"ReportEngine queries local store for chart rendering\",\n    \"UI updates via reactive state management\"\n  ],\n  \"storage\": {\n    \"offline_store\": \"IndexedDB with object stores for transactions and budgets\",\n    \"preferences\": \"LocalStorage for theme and currency settings\",\n    \"sync_strategy\": \"Optimistic UI updates with conflict resolution on reconnect\"\n  },\n  \"charts\": \"Chart.js for interactive bar and line visualizations\",\n  \"forms\": \"HTML5 validation with custom regex for currency and date formats\",\n  \"error_handling\": [\n    \"Display inline toast notifications for validation failures\",\n    \"Retry logic with exponential backoff for network errors\",\n    \"Fallback to cached data when API requests timeout\"\n  ],\n  \"extension_points\": [\n    \"Custom currency formatter interface\",\n    \"Plugin system for third-party data importers\",\n    \"Webhook trigger for external accounting software\"\n  ]\n}",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 215,
+          "total_tokens": 554,
+          "completion_tokens": 339,
+          "prompt_tokens_details": null
+        },
+        "latency_sec": 3.818,
+        "validation": {
+          "passed": true,
+          "errors": [],
+          "parse_ok": true
+        }
+      }
+    }
+  ],
+  "code_tasks": [
+    {
+      "id": "checkout_validation_py",
+      "greedy_1": {
+        "text": "import re\n\ndef validate_checkout_payload(payload: dict) -> list[str]:\n    errors = set()\n    cart = payload.get(\"cart\")\n    shipping = payload.get(\"shipping\")\n    payment = payload.get(\"payment\")\n\n    if not isinstance(cart, list) or len(cart) == 0:\n        errors.add(\"empty_cart\")\n    else:\n        for item in cart:\n            if not item.get(\"sku\"):\n                errors.add(\"missing_sku\")\n            qty = item.get(\"qty\")\n            if not isinstance(qty, int) or qty < 1:\n                errors.add(\"invalid_qty\")\n            price = item.get(\"price\")\n            if not isinstance(price, (int, float)) or price < 0:\n                errors.add(\"invalid_price\")\n\n    required_shipping_fields = [\"name\", \"address1\", \"city\", \"country\", \"postal_code\", \"email\"]\n    if not isinstance(shipping, dict):\n        for field in required_shipping_fields:\n            errors.add(\"missing_shipping_field\")\n    else:\n        for field in required_shipping_fields:\n            if field not in shipping or not shipping[field]:\n                errors.add(\"missing_shipping_field\")\n        \n        email = shipping.get(\"email\", \"\")\n        if email:\n            at_count = email.count(\"@\")\n            if at_count != 1:\n                errors.add(\"invalid_email\")\n            else:\n                parts = email.split(\"@\")\n                if \".\" not in parts[1]:\n                    errors.add(\"invalid_email\")\n        \n        country = shipping.get(\"country\")\n        postal_code = shipping.get(\"postal_code\")\n        if country == \"US\" and postal_code:\n            pattern = r\"^\\d{5}(-\\d{4})?$\"\n            if not re.match(pattern, postal_code):\n                errors.add(\"invalid_us_postal_code\")\n\n    if not isinstance(payment, dict):\n        errors.add(\"invalid_payment_method\")\n    else:\n        method = payment.get(\"method\")\n        if method not in [\"card\", \"paypal\"]:\n            errors.add(\"invalid_payment_method\")\n        elif method == \"card\":\n            card_token = payment.get(\"card_token\")\n            if not card_token or not card_token.startswith(\"tok_\"):\n                errors.add(\"missing_card_token\")\n        elif method == \"paypal\":\n            paypal_id = payment.get(\"paypal_id\")\n            if not paypal_id or \"@\" not in paypal_id:\n                errors.add(\"invalid_paypal_id\")\n\n    return sorted(list(errors))",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 261,
+          "total_tokens": 809,
+          "completion_tokens": 548,
+          "prompt_tokens_details": null
+        },
+        "latency_sec": 2.915,
+        "validation": {
+          "passed": true,
+          "errors": []
+        }
+      },
+      "greedy_2": {
+        "text": "import re\n\ndef validate_checkout_payload(payload: dict) -> list[str]:\n    errors = set()\n    cart = payload.get(\"cart\")\n    shipping = payload.get(\"shipping\")\n    payment = payload.get(\"payment\")\n\n    if not isinstance(cart, list) or len(cart) == 0:\n        errors.add(\"empty_cart\")\n    else:\n        for item in cart:\n            if not item.get(\"sku\"):\n                errors.add(\"missing_sku\")\n            qty = item.get(\"qty\")\n            if not isinstance(qty, int) or qty < 1:\n                errors.add(\"invalid_qty\")\n            price = item.get(\"price\")\n            if not isinstance(price, (int, float)) or price < 0:\n                errors.add(\"invalid_price\")\n\n    required_shipping_fields = [\"name\", \"address1\", \"city\", \"country\", \"postal_code\", \"email\"]\n    if not isinstance(shipping, dict):\n        for field in required_shipping_fields:\n            errors.add(\"missing_shipping_field\")\n    else:\n        for field in required_shipping_fields:\n            if field not in shipping or not shipping[field]:\n                errors.add(\"missing_shipping_field\")\n        \n        email = shipping.get(\"email\", \"\")\n        if email:\n            at_count = email.count(\"@\")\n            if at_count != 1:\n                errors.add(\"invalid_email\")\n            else:\n                parts = email.split(\"@\")\n                if \".\" not in parts[1]:\n                    errors.add(\"invalid_email\")\n        \n        country = shipping.get(\"country\")\n        postal_code = shipping.get(\"postal_code\")\n        if country == \"US\" and postal_code:\n            pattern = r\"^\\d{5}(-\\d{4})?$\"\n            if not re.match(pattern, postal_code):\n                errors.add(\"invalid_us_postal_code\")\n\n    if not isinstance(payment, dict):\n        errors.add(\"invalid_payment_method\")\n    else:\n        method = payment.get(\"method\")\n        if method not in [\"card\", \"paypal\"]:\n            errors.add(\"invalid_payment_method\")\n        elif method == \"card\":\n            card_token = payment.get(\"card_token\")\n            if not card_token or not card_token.startswith(\"tok_\"):\n                errors.add(\"missing_card_token\")\n        elif method == \"paypal\":\n            paypal_id = payment.get(\"paypal_id\")\n            if not paypal_id or \"@\" not in paypal_id:\n                errors.add(\"invalid_paypal_id\")\n\n    return sorted(list(errors))",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 261,
+          "total_tokens": 809,
+          "completion_tokens": 548,
+          "prompt_tokens_details": null
+        },
+        "latency_sec": 2.916,
+        "validation": {
+          "passed": true,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "finance_report_py",
+      "greedy_1": {
+        "text": "def build_monthly_report(transactions: list[dict], budgets: dict[str, float]) -> dict:\n    income_total = 0.0\n    expense_total = 0.0\n    category_expense = {}\n    \n    for tx in transactions:\n        if not isinstance(tx, dict):\n            continue\n        amount = tx.get(\"amount\")\n        tx_type = tx.get(\"type\")\n        category = tx.get(\"category\")\n        \n        if amount is None or tx_type is None or category is None:\n            continue\n        if not isinstance(amount, (int, float)) or amount < 0:\n            continue\n        if tx_type not in (\"income\", \"expense\"):\n            continue\n        \n        if tx_type == \"income\":\n            income_total += amount\n        elif tx_type == \"expense\":\n            expense_total += amount\n            if category not in category_expense:\n                category_expense[category] = 0.0\n            category_expense[category] += amount\n    \n    net_total = income_total - expense_total\n    \n    overspent_categories = []\n    for cat, spent in category_expense.items():\n        budget = budgets.get(cat, 0.0)\n        if spent > budget:\n            overspent_categories.append({\n                \"category\": cat,\n                \"overspend\": spent - budget\n            })\n    \n    overspent_categories.sort(key=lambda x: (-x[\"overspend\"], x[\"category\"]))\n    \n    largest_expense_category = None\n    if category_expense:\n        largest_expense_category = max(category_expense, key=category_expense.get)\n    \n    return {\n        \"income_total\": income_total,\n        \"expense_total\": expense_total,\n        \"net_total\": net_total,\n        \"category_expense\": category_expense,\n        \"overspent_categories\": overspent_categories,\n        \"largest_expense_category\": largest_expense_category\n    }",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 178,
+          "total_tokens": 595,
+          "completion_tokens": 417,
+          "prompt_tokens_details": null
+        },
+        "latency_sec": 2.351,
+        "validation": {
+          "passed": true,
+          "errors": []
+        }
+      },
+      "greedy_2": {
+        "text": "def build_monthly_report(transactions: list[dict], budgets: dict[str, float]) -> dict:\n    income_total = 0.0\n    expense_total = 0.0\n    category_expense = {}\n    \n    for tx in transactions:\n        if not isinstance(tx, dict):\n            continue\n        amount = tx.get(\"amount\")\n        tx_type = tx.get(\"type\")\n        category = tx.get(\"category\")\n        \n        if amount is None or tx_type is None or category is None:\n            continue\n        if not isinstance(amount, (int, float)) or amount < 0:\n            continue\n        if tx_type not in (\"income\", \"expense\"):\n            continue\n        \n        if tx_type == \"income\":\n            income_total += amount\n        elif tx_type == \"expense\":\n            expense_total += amount\n            if category not in category_expense:\n                category_expense[category] = 0.0\n            category_expense[category] += amount\n    \n    net_total = income_total - expense_total\n    \n    overspent_categories = []\n    for cat, spent in category_expense.items():\n        budget = budgets.get(cat, 0.0)\n        if spent > budget:\n            overspent_categories.append({\n                \"category\": cat,\n                \"overspend\": spent - budget\n            })\n    \n    overspent_categories.sort(key=lambda x: (-x[\"overspend\"], x[\"category\"]))\n    \n    largest_expense_category = None\n    if category_expense:\n        largest_expense_category = max(category_expense, key=category_expense.get)\n    \n    return {\n        \"income_total\": income_total,\n        \"expense_total\": expense_total,\n        \"net_total\": net_total,\n        \"category_expense\": category_expense,\n        \"overspent_categories\": overspent_categories,\n        \"largest_expense_category\": largest_expense_category\n    }",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 178,
+          "total_tokens": 595,
+          "completion_tokens": 417,
+          "prompt_tokens_details": null
+        },
+        "latency_sec": 2.364,
+        "validation": {
+          "passed": true,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "research_priority_py",
+      "greedy_1": {
+        "text": "def rank_remediation_actions(actions: list[dict]) -> list[str]:\n    def is_valid(action):\n        if not isinstance(action, dict):\n            return False\n        required_keys = {'id', 'severity', 'effort', 'blocker', 'evidence_freshness_days'}\n        if not required_keys.issubset(action.keys()):\n            return False\n        if not isinstance(action['id'], str):\n            return False\n        if not isinstance(action['severity'], int) or not (1 <= action['severity'] <= 5):\n            return False\n        if not isinstance(action['effort'], int) or not (1 <= action['effort'] <= 5):\n            return False\n        if not isinstance(action['blocker'], bool):\n            return False\n        if not isinstance(action['evidence_freshness_days'], int) or action['evidence_freshness_days'] < 0:\n            return False\n        return True\n\n    def calculate_score(action):\n        severity = action['severity']\n        effort = action['effort']\n        blocker = action['blocker']\n        evidence_freshness_days = action['evidence_freshness_days']\n        \n        score = severity * 4\n        score += (20 - effort)\n        score += (15 if blocker else 0)\n        score += max(0, 10 - evidence_freshness_days // 30)\n        return score\n\n    valid_actions = []\n    for action in actions:\n        if is_valid(action):\n            score = calculate_score(action)\n            valid_actions.append({\n                'id': action['id'],\n                'score': score,\n                'severity': action['severity']\n            })\n\n    valid_actions.sort(key=lambda x: (-x['score'], -x['severity'], x['id']))\n    \n    return [item['id'] for item in valid_actions]",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 176,
+          "total_tokens": 592,
+          "completion_tokens": 416,
+          "prompt_tokens_details": null
+        },
+        "latency_sec": 2.252,
+        "validation": {
+          "passed": true,
+          "errors": []
+        }
+      },
+      "greedy_2": {
+        "text": "def rank_remediation_actions(actions: list[dict]) -> list[str]:\n    def is_valid(action):\n        if not isinstance(action, dict):\n            return False\n        required_keys = {'id', 'severity', 'effort', 'blocker', 'evidence_freshness_days'}\n        if not required_keys.issubset(action.keys()):\n            return False\n        if not isinstance(action['id'], str):\n            return False\n        if not isinstance(action['severity'], int) or not (1 <= action['severity'] <= 5):\n            return False\n        if not isinstance(action['effort'], int) or not (1 <= action['effort'] <= 5):\n            return False\n        if not isinstance(action['blocker'], bool):\n            return False\n        if not isinstance(action['evidence_freshness_days'], int) or action['evidence_freshness_days'] < 0:\n            return False\n        return True\n\n    def calculate_score(action):\n        severity = action['severity']\n        effort = action['effort']\n        blocker = action['blocker']\n        evidence_freshness_days = action['evidence_freshness_days']\n        \n        score = severity * 4\n        score += (20 - effort)\n        score += (15 if blocker else 0)\n        score += max(0, 10 - evidence_freshness_days // 30)\n        return score\n\n    valid_actions = []\n    for action in actions:\n        if is_valid(action):\n            score = calculate_score(action)\n            valid_actions.append({\n                'id': action['id'],\n                'score': score,\n                'severity': action['severity']\n            })\n\n    valid_actions.sort(key=lambda x: (-x['score'], -x['severity'], x['id']))\n    \n    return [item['id'] for item in valid_actions]",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 176,
+          "total_tokens": 592,
+          "completion_tokens": 416,
+          "prompt_tokens_details": null
+        },
+        "latency_sec": 2.26,
+        "validation": {
+          "passed": true,
+          "errors": []
+        }
+      }
+    }
+  ]
+}

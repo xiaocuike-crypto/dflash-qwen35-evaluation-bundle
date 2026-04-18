@@ -1,0 +1,495 @@
+{
+  "date": "2026-04-18",
+  "candidate_spec": 15,
+  "variance": {
+    "baseline_greedy": {
+      "gpu0": {
+        "overall": {
+          "passed": 20,
+          "total": 21,
+          "pass_rate": 95.24,
+          "length_finishes": 0,
+          "avg_latency_sec": 13.125,
+          "p50_latency_sec": 8.309,
+          "p95_latency_sec": 22.97
+        }
+      },
+      "gpu1": {
+        "overall": {
+          "passed": 20,
+          "total": 21,
+          "pass_rate": 95.24,
+          "length_finishes": 0,
+          "avg_latency_sec": 12.243,
+          "p50_latency_sec": 7.868,
+          "p95_latency_sec": 21.355
+        }
+      },
+      "variance": {
+        "avg_latency_gap_sec": 0.882,
+        "avg_latency_gap_pct": 7.2,
+        "p95_latency_gap_sec": 1.615,
+        "p95_latency_gap_pct": 7.56
+      }
+    },
+    "candidate_greedy": {
+      "gpu0": {
+        "overall": {
+          "passed": 20,
+          "total": 21,
+          "pass_rate": 95.24,
+          "length_finishes": 0,
+          "avg_latency_sec": 4.563,
+          "p50_latency_sec": 4.693,
+          "p95_latency_sec": 5.832
+        }
+      },
+      "gpu1": {
+        "overall": {
+          "passed": 21,
+          "total": 21,
+          "pass_rate": 100.0,
+          "length_finishes": 0,
+          "avg_latency_sec": 4.47,
+          "p50_latency_sec": 4.598,
+          "p95_latency_sec": 5.41
+        }
+      },
+      "variance": {
+        "avg_latency_gap_sec": 0.093,
+        "avg_latency_gap_pct": 2.08,
+        "p95_latency_gap_sec": 0.422,
+        "p95_latency_gap_pct": 7.8
+      }
+    }
+  },
+  "phases": [
+    {
+      "phase": "phase_a",
+      "candidate_gpu": 0,
+      "baseline_gpu": 1,
+      "real_tasks": {
+        "baseline_total_passes": 18,
+        "candidate_total_passes": 18,
+        "baseline_summary": {
+          "baseline_structured_passes": {
+            "default": 4,
+            "greedy_1": 4,
+            "greedy_2": 4
+          },
+          "candidate_structured_passes": {
+            "default": 4,
+            "greedy_1": 4,
+            "greedy_2": 4
+          },
+          "baseline_code_passes": {
+            "greedy_1": 3,
+            "greedy_2": 3
+          },
+          "candidate_code_passes": {
+            "greedy_1": 3,
+            "greedy_2": 3
+          },
+          "baseline_structured_self_exact": 4,
+          "candidate_structured_self_exact": 4,
+          "baseline_code_self_exact": 3,
+          "candidate_code_self_exact": 3,
+          "cross_service_structured_greedy_exact": 0,
+          "cross_service_code_greedy_exact": 3
+        },
+        "candidate_summary": {
+          "baseline_structured_passes": {
+            "default": 4,
+            "greedy_1": 4,
+            "greedy_2": 4
+          },
+          "candidate_structured_passes": {
+            "default": 4,
+            "greedy_1": 4,
+            "greedy_2": 4
+          },
+          "baseline_code_passes": {
+            "greedy_1": 3,
+            "greedy_2": 3
+          },
+          "candidate_code_passes": {
+            "greedy_1": 3,
+            "greedy_2": 3
+          },
+          "baseline_structured_self_exact": 4,
+          "candidate_structured_self_exact": 4,
+          "baseline_code_self_exact": 3,
+          "candidate_code_self_exact": 3,
+          "cross_service_structured_greedy_exact": 0,
+          "cross_service_code_greedy_exact": 3
+        }
+      },
+      "longcode_baseline": {
+        "overall": {
+          "passed": 8,
+          "total": 9,
+          "pass_rate": 88.89,
+          "length_finishes": 0,
+          "avg_latency_sec": 18.002,
+          "p50_latency_sec": 20.022,
+          "p95_latency_sec": 21.085
+        },
+        "by_task": {
+          "checkout_pricing_module": {
+            "passed": 2,
+            "total": 3,
+            "pass_rate": 66.67,
+            "length_finishes": 0,
+            "avg_latency_sec": 12.954,
+            "p50_latency_sec": 13.34,
+            "p95_latency_sec": 13.776
+          },
+          "finance_ledger_module": {
+            "passed": 3,
+            "total": 3,
+            "pass_rate": 100.0,
+            "length_finishes": 0,
+            "avg_latency_sec": 20.822,
+            "p50_latency_sec": 20.769,
+            "p95_latency_sec": 21.085
+          },
+          "research_evidence_module": {
+            "passed": 3,
+            "total": 3,
+            "pass_rate": 100.0,
+            "length_finishes": 0,
+            "avg_latency_sec": 20.23,
+            "p50_latency_sec": 20.022,
+            "p95_latency_sec": 21.01
+          }
+        }
+      },
+      "longcode_candidate": {
+        "overall": {
+          "passed": 6,
+          "total": 9,
+          "pass_rate": 66.67,
+          "length_finishes": 0,
+          "avg_latency_sec": 3.831,
+          "p50_latency_sec": 3.9,
+          "p95_latency_sec": 5.184
+        },
+        "by_task": {
+          "checkout_pricing_module": {
+            "passed": 2,
+            "total": 3,
+            "pass_rate": 66.67,
+            "length_finishes": 0,
+            "avg_latency_sec": 2.931,
+            "p50_latency_sec": 2.853,
+            "p95_latency_sec": 3.165
+          },
+          "finance_ledger_module": {
+            "passed": 3,
+            "total": 3,
+            "pass_rate": 100.0,
+            "length_finishes": 0,
+            "avg_latency_sec": 4.599,
+            "p50_latency_sec": 4.673,
+            "p95_latency_sec": 5.184
+          },
+          "research_evidence_module": {
+            "passed": 1,
+            "total": 3,
+            "pass_rate": 33.33,
+            "length_finishes": 0,
+            "avg_latency_sec": 3.962,
+            "p50_latency_sec": 3.9,
+            "p95_latency_sec": 4.112
+          }
+        }
+      },
+      "stress_default_baseline": {
+        "overall": {
+          "passed": 17,
+          "total": 21,
+          "pass_rate": 80.95,
+          "length_finishes": 2,
+          "avg_latency_sec": 13.15,
+          "p50_latency_sec": 8.655,
+          "p95_latency_sec": 23.22
+        }
+      },
+      "stress_default_candidate": {
+        "overall": {
+          "passed": 16,
+          "total": 21,
+          "pass_rate": 76.19,
+          "length_finishes": 2,
+          "avg_latency_sec": 4.87,
+          "p50_latency_sec": 4.903,
+          "p95_latency_sec": 5.983
+        }
+      },
+      "stress_greedy_baseline": {
+        "overall": {
+          "passed": 21,
+          "total": 21,
+          "pass_rate": 100.0,
+          "length_finishes": 0,
+          "avg_latency_sec": 12.334,
+          "p50_latency_sec": 7.868,
+          "p95_latency_sec": 21.66
+        }
+      },
+      "stress_greedy_candidate": {
+        "overall": {
+          "passed": 20,
+          "total": 21,
+          "pass_rate": 95.24,
+          "length_finishes": 0,
+          "avg_latency_sec": 4.602,
+          "p50_latency_sec": 4.868,
+          "p95_latency_sec": 5.508
+        }
+      }
+    },
+    {
+      "phase": "phase_b",
+      "candidate_gpu": 1,
+      "baseline_gpu": 0,
+      "real_tasks": {
+        "baseline_total_passes": 18,
+        "candidate_total_passes": 17,
+        "baseline_summary": {
+          "baseline_structured_passes": {
+            "default": 4,
+            "greedy_1": 4,
+            "greedy_2": 4
+          },
+          "candidate_structured_passes": {
+            "default": 3,
+            "greedy_1": 4,
+            "greedy_2": 4
+          },
+          "baseline_code_passes": {
+            "greedy_1": 3,
+            "greedy_2": 3
+          },
+          "candidate_code_passes": {
+            "greedy_1": 3,
+            "greedy_2": 3
+          },
+          "baseline_structured_self_exact": 4,
+          "candidate_structured_self_exact": 4,
+          "baseline_code_self_exact": 3,
+          "candidate_code_self_exact": 3,
+          "cross_service_structured_greedy_exact": 0,
+          "cross_service_code_greedy_exact": 1
+        },
+        "candidate_summary": {
+          "baseline_structured_passes": {
+            "default": 4,
+            "greedy_1": 4,
+            "greedy_2": 4
+          },
+          "candidate_structured_passes": {
+            "default": 3,
+            "greedy_1": 4,
+            "greedy_2": 4
+          },
+          "baseline_code_passes": {
+            "greedy_1": 3,
+            "greedy_2": 3
+          },
+          "candidate_code_passes": {
+            "greedy_1": 3,
+            "greedy_2": 3
+          },
+          "baseline_structured_self_exact": 4,
+          "candidate_structured_self_exact": 4,
+          "baseline_code_self_exact": 3,
+          "candidate_code_self_exact": 3,
+          "cross_service_structured_greedy_exact": 0,
+          "cross_service_code_greedy_exact": 1
+        }
+      },
+      "longcode_baseline": {
+        "overall": {
+          "passed": 8,
+          "total": 9,
+          "pass_rate": 88.89,
+          "length_finishes": 0,
+          "avg_latency_sec": 18.983,
+          "p50_latency_sec": 20.854,
+          "p95_latency_sec": 22.619
+        },
+        "by_task": {
+          "checkout_pricing_module": {
+            "passed": 2,
+            "total": 3,
+            "pass_rate": 66.67,
+            "length_finishes": 0,
+            "avg_latency_sec": 14.403,
+            "p50_latency_sec": 14.392,
+            "p95_latency_sec": 14.73
+          },
+          "finance_ledger_module": {
+            "passed": 3,
+            "total": 3,
+            "pass_rate": 100.0,
+            "length_finishes": 0,
+            "avg_latency_sec": 21.816,
+            "p50_latency_sec": 21.975,
+            "p95_latency_sec": 22.619
+          },
+          "research_evidence_module": {
+            "passed": 3,
+            "total": 3,
+            "pass_rate": 100.0,
+            "length_finishes": 0,
+            "avg_latency_sec": 20.729,
+            "p50_latency_sec": 21.44,
+            "p95_latency_sec": 21.53
+          }
+        }
+      },
+      "longcode_candidate": {
+        "overall": {
+          "passed": 7,
+          "total": 9,
+          "pass_rate": 77.78,
+          "length_finishes": 0,
+          "avg_latency_sec": 3.635,
+          "p50_latency_sec": 3.744,
+          "p95_latency_sec": 4.52
+        },
+        "by_task": {
+          "checkout_pricing_module": {
+            "passed": 2,
+            "total": 3,
+            "pass_rate": 66.67,
+            "length_finishes": 0,
+            "avg_latency_sec": 2.881,
+            "p50_latency_sec": 2.897,
+            "p95_latency_sec": 3.148
+          },
+          "finance_ledger_module": {
+            "passed": 3,
+            "total": 3,
+            "pass_rate": 100.0,
+            "length_finishes": 0,
+            "avg_latency_sec": 4.2,
+            "p50_latency_sec": 4.336,
+            "p95_latency_sec": 4.52
+          },
+          "research_evidence_module": {
+            "passed": 2,
+            "total": 3,
+            "pass_rate": 66.67,
+            "length_finishes": 0,
+            "avg_latency_sec": 3.825,
+            "p50_latency_sec": 4.023,
+            "p95_latency_sec": 4.145
+          }
+        }
+      },
+      "stress_default_baseline": {
+        "overall": {
+          "passed": 19,
+          "total": 21,
+          "pass_rate": 90.48,
+          "length_finishes": 1,
+          "avg_latency_sec": 14.494,
+          "p50_latency_sec": 9.392,
+          "p95_latency_sec": 25.205
+        }
+      },
+      "stress_default_candidate": {
+        "overall": {
+          "passed": 20,
+          "total": 21,
+          "pass_rate": 95.24,
+          "length_finishes": 0,
+          "avg_latency_sec": 4.588,
+          "p50_latency_sec": 4.741,
+          "p95_latency_sec": 5.591
+        }
+      },
+      "stress_greedy_baseline": {
+        "overall": {
+          "passed": 20,
+          "total": 21,
+          "pass_rate": 95.24,
+          "length_finishes": 0,
+          "avg_latency_sec": 13.319,
+          "p50_latency_sec": 8.504,
+          "p95_latency_sec": 23.563
+        }
+      },
+      "stress_greedy_candidate": {
+        "overall": {
+          "passed": 21,
+          "total": 21,
+          "pass_rate": 100.0,
+          "length_finishes": 0,
+          "avg_latency_sec": 4.242,
+          "p50_latency_sec": 4.392,
+          "p95_latency_sec": 5.471
+        }
+      }
+    }
+  ],
+  "crossover": {
+    "real_tasks": {
+      "baseline_total_passes": 36,
+      "candidate_total_passes": 35
+    },
+    "longcode": {
+      "baseline_passed": 16,
+      "baseline_total": 18,
+      "candidate_passed": 13,
+      "candidate_total": 18,
+      "baseline_pass_rate": 88.89,
+      "candidate_pass_rate": 72.22,
+      "baseline_avg_latency_sec": 18.492,
+      "candidate_avg_latency_sec": 3.733,
+      "baseline_p95_latency_sec": 21.852,
+      "candidate_p95_latency_sec": 4.852,
+      "baseline_length_finishes": 0,
+      "candidate_length_finishes": 0
+    },
+    "stress_default": {
+      "baseline_passed": 36,
+      "baseline_total": 42,
+      "candidate_passed": 36,
+      "candidate_total": 42,
+      "baseline_pass_rate": 85.71,
+      "candidate_pass_rate": 85.71,
+      "baseline_avg_latency_sec": 13.822,
+      "candidate_avg_latency_sec": 4.729,
+      "baseline_p95_latency_sec": 24.212,
+      "candidate_p95_latency_sec": 5.787,
+      "baseline_length_finishes": 3,
+      "candidate_length_finishes": 2
+    },
+    "stress_greedy": {
+      "baseline_passed": 41,
+      "baseline_total": 42,
+      "candidate_passed": 41,
+      "candidate_total": 42,
+      "baseline_pass_rate": 97.62,
+      "candidate_pass_rate": 97.62,
+      "baseline_avg_latency_sec": 12.826,
+      "candidate_avg_latency_sec": 4.422,
+      "baseline_p95_latency_sec": 22.611,
+      "candidate_p95_latency_sec": 5.489,
+      "baseline_length_finishes": 0,
+      "candidate_length_finishes": 0
+    }
+  },
+  "quality_gate": {
+    "real_tasks_hard_gate": false,
+    "stress_greedy_hard_gate": true,
+    "longcode_soft_gate": false,
+    "stress_default_soft_gate": true,
+    "truncation_soft_gate": true,
+    "overall_pass": false
+  },
+  "json_report": "/tmp/qfirst_spec15_full_report.json"
+}

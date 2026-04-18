@@ -1,0 +1,112 @@
+{
+  "service": "dflash",
+  "base_url": "http://127.0.0.1:8001/v1",
+  "model": "MiniMax-M2.5",
+  "seed": 20260417,
+  "cases": [
+    {
+      "id": "qa_doc_audit",
+      "prompt": "You are a senior delivery QA reviewer. A project team has prepared a market-research and competitive-analysis delivery package with these artifacts: docs/PRD.md, docs/ARCHITECTURE.md, docs/RESEARCH_PLAN.md, docs/SOURCES.md, README.md, and index.html. Produce a practical review with three sections: (1) the 5 most likely weak or missing deliverables, (2) how to verify each issue, and (3) a prioritized remediation plan. Be concrete and avoid generic advice.",
+      "greedy": {
+        "text": "# Delivery QA Review: Market Research & Competitive Analysis Package\n\n**Reviewer:** Senior Delivery QA\n**Scope:** `docs/PRD.md`, `docs/ARCHITECTURE.md`, `docs/RESEARCH_PLAN.md`, `docs/SOURCES.md`, `README.md`, `index.html`\n**Status:** **Conditional Pass** (Critical gaps identified in data lineage and strategic synthesis)\n\n---\n\n### 1. The 5 Most Likely Weak or Missing Deliverables\n\nBased on the artifact list provided, the package suffers from a \"siloed\" structure where data collection is documented, but the synthesis and strategic application are ambiguous.\n\n1.  **Missing \"Findings Synthesis & Strategic Implications\" Document**\n    *   **The Gap:** The package contains a `RESEARCH_PLAN.md` (how we will do it) and `SOURCES.md` (where we looked), but lacks a dedicated artifact detailing *what was actually found* and *what it means for the product*. The `PRD.md` likely contains requirements, but without a bridge document connecting market data to those requirements, the PRD is ungrounded.\n    *   **Risk:** Stakeholders cannot validate if the product features are actually solving market gaps or just guessing.\n\n2.  **Unverified Data Lineage in `SOURCES.md`**\n    *   **The Gap:** `SOURCES.md` likely lists URLs or report titles. It almost certainly lacks **access timestamps**, **subscription status** (e.g., \"Gartner 2024 Q3 - Access Expired\"), and **specific page/section references** for claims made in the analysis.\n    *   **Risk:** Inability to audit the freshness of data or reproduce the analysis during a compliance or stakeholder audit.\n\n3.  **Lack of \"Competitor Feature Matrix\" in `index.html`**\n    *   **The Gap:** `index.html` is likely a static dashboard or summary. Without a dynamic or clearly structured **Feature Gap Analysis Matrix",
+        "usage": {
+          "prompt_tokens": 120,
+          "total_tokens": 540,
+          "completion_tokens": 420,
+          "prompt_tokens_details": null
+        },
+        "latency_sec": 6.777,
+        "finish_reason": "length"
+      },
+      "sampled_default_seeded": {
+        "text": "# Delivery QA Review: Market Research & Competitive Analysis Package\n\n**Reviewer:** Senior Delivery QA\n**Status:** Critical Review Required\n**Scope:** `docs/PRD.md`, `docs/ARCHITECTURE.md`, `docs/RESEARCH_PLAN.md`, `docs/SOURCES.md`, `README.md`, `index.html`\n\nBased on the artifact list provided, the package appears to conflate **product definition** (PRD), **technical implementation** (Architecture), and **market intelligence** (Research). While the file names suggest a comprehensive scope, the lack of specific data artifacts and the presence of a generic `index.html` indicate significant gaps in the actual delivery of *insights* rather than just *plans*.\n\nBelow is the practical review focusing on the 5 most likely weak points, verification steps, and a remediation plan.\n\n---\n\n### 1. The 5 Most Likely Weak or Missing Deliverables\n\n1.  **The \"Data-to-Insight\" Gap (Missing Analysis Synthesis)**\n    *   **Issue:** The package contains a `RESEARCH_PLAN.md` and `SOURCES.md`, but lacks a dedicated **Findings & Synthesis Document** (e.g., `docs/FINDINGS.md` or a specific section in the PRD). The team likely documented *how* they will research and *where* they looked, but not *what* they actually found. Without a synthesized report, the research is just a bibliography, not a deliverable.\n2.  **Stale or Unverified Source Metadata in `SOURCES.md`**\n    *   **Issue:** `SOURCES.md` often becomes a static list of URLs collected at the start of the project. In market research, links rot, paywalls change, and reports are updated. It is highly probable that this file lacks **access dates**, **versioning**, or **relevance scores**, making the data untrustworthy for decision-making.\n3.  **Disconnected Architecture (`ARCHITECTURE.md`) vs. Market Reality**",
+        "usage": {
+          "prompt_tokens": 120,
+          "total_tokens": 540,
+          "completion_tokens": 420,
+          "prompt_tokens_details": null
+        },
+        "latency_sec": 5.657,
+        "finish_reason": "length"
+      }
+    },
+    {
+      "id": "checkout_impl",
+      "prompt": "You are the lead frontend engineer for a browser-only e-commerce checkout wizard. The app must run with React via CDN plus vanilla JS modules, with no Node.js APIs. It needs three steps: cart, address plus payment, and order confirmation with invoice preview. Write an implementation plan that covers component boundaries, state management, validation rules, failure states, key data structures, and the most bug-prone areas.",
+      "greedy": {
+        "text": "# Implementation Plan: Browser-Only E-Commerce Checkout Wizard\n\n## 1. Architecture Overview\nSince we are constrained to a **browser-only environment** (no Node.js build step, no bundlers like Webpack/Vite), the architecture relies on **ES Modules (ESM)** served directly from the browser.\n\n*   **Framework**: React 18 (via `esm.sh` or `unpkg` CDN).\n*   **Styling**: Vanilla CSS (loaded via `<link>`) or CSS-in-JS via a lightweight CDN library (e.g., `vanilla-extract` via ESM, though raw CSS is preferred for zero-dependency reliability).\n*   **State**: React `useState` and `useReducer` for complex step transitions.\n*   **Persistence**: `localStorage` to prevent data loss on accidental refresh.\n*   **Entry Point**: `index.html` importing `main.js` as a module.\n\n---\n\n## 2. Component Boundaries\nWe will structure the application into a linear wizard flow. Each step is a distinct React component.\n\n### A. `CheckoutWizard` (Root Container)\n*   **Responsibility**: Manages the global `currentStep` state, handles navigation (Next/Back), and persists state to `localStorage`.\n*   **Props**: None (consumes global context or props).\n*   **Children**: Renders the active step component based on `currentStep`.\n\n### B. `Step1_Cart`\n*   **Responsibility**: Displays line items, calculates totals (Subtotal, Tax, Shipping), and allows quantity adjustments.\n*   **Key Logic**:\n    *   Fetches cart data from a mock API or `localStorage`.\n    *   Validates that the cart is not empty before allowing \"Next\".\n    *   **Sub-components**: `CartItemRow`, `OrderSummary`.\n\n### C. `Step2_AddressAndPayment`\n*   **Responsibility**: Collects shipping details and payment information.\n*  ",
+        "usage": {
+          "prompt_tokens": 94,
+          "total_tokens": 514,
+          "completion_tokens": 420,
+          "prompt_tokens_details": null
+        },
+        "latency_sec": 5.377,
+        "finish_reason": "length"
+      },
+      "sampled_default_seeded": {
+        "text": "# Implementation Plan: Browser-Only React Checkout Wizard\n\n## 1. Architecture Overview\nSince we are constrained to a **browser-only environment** (no Node.js build step, no bundlers like Webpack/Vite), the architecture relies on **ES Modules (ESM)** loaded directly via `<script type=\"module\">`.\n\n*   **Core Library**: React 18 (UMD/ESM via CDN) + ReactDOM.\n*   **Build Process**: None. Files are served as-is.\n*   **Styling**: Vanilla CSS (or a lightweight CSS-in-JS solution like `style` tags injected via JS) to avoid complex CSS loaders.\n*   **State**: Centralized React Context API (avoiding Redux to minimize bundle size and complexity).\n*   **Persistence**: `localStorage` for draft recovery (critical for checkout abandonment).\n\n---\n\n## 2. Component Boundaries\nWe will structure the app as a single-page application (SPA) where the \"Router\" is simply a state variable controlling which step component renders.\n\n### A. `AppContainer` (Root)\n*   **Role**: Initializes React, sets up the `CheckoutContext`, handles global error boundaries, and manages the `currentStep` state.\n*   **Children**: `StepWizard` (the main view).\n\n### B. `StepWizard` (Layout Wrapper)\n*   **Role**: Renders the progress indicator (Step 1/3, 2/3, 3/3) and the active step component.\n*   **Logic**: Handles navigation buttons (\"Back\", \"Next\", \"Confirm\").\n\n### C. Step Components\n1.  **`CartReview` (Step 1)**\n    *   **Props**: `cartData`, `updateQuantity`, `removeItem`.\n    *   **Features**: List of items, total calculation, promo code input (mocked), \"Proceed to Shipping\" button.\n    *   **Validation**: Cart must not be empty.\n\n2. ",
+        "usage": {
+          "prompt_tokens": 94,
+          "total_tokens": 514,
+          "completion_tokens": 420,
+          "prompt_tokens_details": null
+        },
+        "latency_sec": 6.287,
+        "finish_reason": "length"
+      }
+    },
+    {
+      "id": "finance_prd",
+      "prompt": "You are a product manager writing an MVP PRD for a personal finance management system. The MVP should cover expense and income tracking, budget categories, monthly reports, account overview, reminders, and basic export. Produce a concise but complete PRD with target users, core scenarios, MVP scope, non-functional requirements, risks, and milestones.",
+      "greedy": {
+        "text": "# Product Requirements Document (PRD): FinTrack MVP\n\n**Version:** 1.0  \n**Status:** Draft  \n**Author:** Product Manager  \n**Date:** October 26, 2023\n\n---\n\n## 1. Executive Summary\n**FinTrack** is a mobile-first personal finance management application designed to help individuals gain immediate visibility into their cash flow. The Minimum Viable Product (MVP) focuses on the core loop of **tracking, categorizing, and analyzing** financial data without the complexity of bank integrations or investment tracking. The goal is to validate user retention and the utility of manual entry workflows before scaling to automated features.\n\n## 2. Target Users\n*   **Primary Persona:** \"Budget-Conscious Millennial\" (Age 25–35). Tech-savvy, lives paycheck to paycheck, wants to save for a specific goal (e.g., travel, emergency fund), but finds spreadsheets tedious and existing apps too complex.\n*   **Secondary Persona:** \"Freelancer/Contractor.\" Needs to track irregular income and variable expenses to manage tax season and cash flow.\n\n## 3. Core User Scenarios\n1.  **Quick Capture:** User receives a coffee receipt, opens the app, logs the $5 expense under \"Food,\" and closes the app in under 10 seconds.\n2.  **Budget Check:** User checks their \"Rent\" category and sees they have spent 80% of their monthly budget with 10 days remaining, triggering a visual warning.\n3.  **Monthly Review:** At the end of the month, the user views a summary report showing total income vs. expenses and identifies the top 3 spending categories.\n4.  **Data Portability:** User decides to switch tools and exports their last 6 months of data to a CSV file for personal archiving.\n\n## 4. MVP Scope\n\n### 4.1 Functional Requirements\n\n| Feature Module | Description | Priority |\n| :--- | :--- |",
+        "usage": {
+          "prompt_tokens": 79,
+          "total_tokens": 499,
+          "completion_tokens": 420,
+          "prompt_tokens_details": null
+        },
+        "latency_sec": 5.297,
+        "finish_reason": "length"
+      },
+      "sampled_default_seeded": {
+        "text": "# Product Requirements Document (PRD): FinTrack MVP\n\n**Version:** 1.0  \n**Status:** Draft  \n**Date:** October 26, 2023  \n**Author:** Product Manager\n\n---\n\n## 1. Executive Summary\n**FinTrack** is a mobile-first personal finance application designed to help individuals gain immediate visibility into their cash flow. The Minimum Viable Product (MVP) focuses on the core loop of recording transactions, categorizing them against a budget, and visualizing monthly performance. The goal is to validate user retention and the utility of automated insights before expanding into advanced features like investment tracking or AI-driven forecasting.\n\n## 2. Target Users\n*   **Primary Persona:** \"Budget-Conscious Millennials/Gen Z\" (ages 22–35). They are tech-savvy, live paycheck to paycheck or are building an emergency fund, and currently rely on spreadsheets or manual notebooks. They need simplicity and speed.\n*   **Secondary Persona:** \"Freelancers/Solopreneurs.\" They have irregular income streams and need to track variable expenses against fluctuating revenue.\n\n## 3. Core User Scenarios\n1.  **Quick Capture:** A user receives a receipt or pays for coffee. They open the app, tap \"Add Expense,\" enter the amount, select \"Food & Dining,\" and save in under 10 seconds.\n2.  **Budget Check:** A user wants to know if they can afford a weekend trip. They view the \"Budget vs. Actual\" chart for the current month to see remaining funds in the \"Entertainment\" category.\n3.  **Monthly Review:** At the end of the month, a user generates a PDF report to review spending habits and shares it with a partner or accountant.\n4.  **Payment Reminder:** A user sets a recurring bill (e.g., Rent) and receives a push notification 24 hours before the due date to ensure timely payment.\n\n## 4. MVP Scope\n\n### 4.",
+        "usage": {
+          "prompt_tokens": 79,
+          "total_tokens": 499,
+          "completion_tokens": 420,
+          "prompt_tokens_details": null
+        },
+        "latency_sec": 5.796,
+        "finish_reason": "length"
+      }
+    },
+    {
+      "id": "finance_architecture",
+      "prompt": "You are a software architect designing a browser-based personal finance management web app from an existing PRD. Provide a practical architecture proposal covering module boundaries, data flow, client-side storage strategy, charting and form constraints, error handling, and extension points for future features. Keep it implementation-oriented.",
+      "greedy": {
+        "text": "# Architecture Proposal: Browser-Based Personal Finance Manager\n\n## 1. Executive Summary\nThis proposal outlines a **Client-First, Server-Light** architecture. Given the \"browser-based\" constraint and the sensitive nature of financial data, the system prioritizes **local data sovereignty** (data lives on the user's device) with optional cloud synchronization. The stack leverages modern web capabilities (IndexedDB, Web Workers) to ensure offline functionality, high performance, and security without relying on a heavy backend for core logic.\n\n**Recommended Tech Stack:**\n*   **Framework:** React (with TypeScript) or SvelteKit (for superior performance and type safety).\n*   **State Management:** Zustand (lightweight) or Redux Toolkit (if complex global state is needed).\n*   **Local Storage:** Dexie.js (wrapper for IndexedDB) for relational-like local data.\n*   **Charts:** Recharts or Chart.js (lightweight, responsive).\n*   **Forms:** React Hook Form + Zod (for schema validation).\n*   **Build/Deploy:** Vite + Static Hosting (Vercel/Netlify) + Cloudflare Workers (for optional sync).\n\n---\n\n## 2. Module Boundaries & Architecture Pattern\n\nWe will use a **Feature-Sliced Design (FSD)** approach to ensure modularity. This separates concerns by feature rather than technical layer, making the codebase scalable.\n\n### A. Core Modules\n1.  **`@core` (Shared Infrastructure)**\n    *   **Purpose:** Global utilities, types, and constants.\n    *   **Contents:** Date formatting, currency localization, Zod schemas, API client wrappers, and the `DataStore` abstraction.\n2.  **`@features/transactions`**\n    *   **Purpose:** CRUD operations for income/expenses.\n    *   **Boundaries:** Handles form submission, transaction categorization logic, and local persistence. Does *not* know about charts.\n3.  **`@features/budgets`**",
+        "usage": {
+          "prompt_tokens": 70,
+          "total_tokens": 490,
+          "completion_tokens": 420,
+          "prompt_tokens_details": null
+        },
+        "latency_sec": 6.316,
+        "finish_reason": "length"
+      },
+      "sampled_default_seeded": {
+        "text": "# Architecture Proposal: Browser-Based Personal Finance Manager (PFM)\n\n## 1. Executive Summary\nThis proposal outlines a **Client-First, Offline-First** architecture designed for a browser-based PFM. The system prioritizes data privacy (local-first), responsiveness, and a modular structure to support future scaling (e.g., cloud sync, multi-device support).\n\n**Core Philosophy:** The browser is the primary runtime and database; the server is optional and acts only as a sync/backup conduit.\n\n---\n\n## 2. High-Level Module Boundaries\n\nWe will adopt a **Feature-Sliced Design (FSD)** or **Domain-Driven Design (DDD)** approach, separating concerns strictly by business capability rather than technical layer.\n\n### A. Core Domain Modules\n1.  **Transaction Engine**: Handles CRUD for transactions, categorization logic, and double-entry bookkeeping rules.\n2.  **Account Manager**: Manages bank accounts, wallets, and balances. Handles currency conversion logic.\n3.  **Budgeting Module**: Defines budget limits, tracks progress, and calculates overages.\n4.  **Reporting & Analytics**: Aggregates data for visualization (time-series, pie charts).\n5.  **Recurring Rules**: Manages automation (e.g., \"Every 1st of month, create rent transaction\").\n\n### B. Cross-Cutting Concerns\n*   **Persistence Layer**: Abstraction over IndexedDB and LocalStorage.\n*   **Security Vault**: Handles encryption keys and sensitive data masking.\n*   **Sync Adapter**: Optional interface for future cloud synchronization.\n\n---\n\n## 3. Data Flow & State Management\n\n### Architecture Pattern: Unidirectional Data Flow\nWe will use a **Store-First** pattern (similar to Redux or Zustand) to ensure a single source of truth (SSOT) for the UI state.\n\n1.  **User Action**: User clicks \"Add Transaction\".\n2.  **Action Dispatch**: UI component dispatches `ADD_TRANSACTION` with payload.\n3",
+        "usage": {
+          "prompt_tokens": 70,
+          "total_tokens": 490,
+          "completion_tokens": 420,
+          "prompt_tokens_details": null
+        },
+        "latency_sec": 6.488,
+        "finish_reason": "length"
+      }
+    }
+  ]
+}

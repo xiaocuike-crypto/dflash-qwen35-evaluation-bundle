@@ -1,0 +1,430 @@
+{
+  "service": "baseline_stress_default_phase_b",
+  "base_url": "http://127.0.0.1:8001/v1",
+  "model": "MiniMax-M2.5",
+  "seed": 20260417,
+  "concurrency": 4,
+  "repeats": 3,
+  "greedy": false,
+  "results": [
+    {
+      "id": "qa_audit_json",
+      "kind": "structured",
+      "run_index": 1,
+      "seed": 20260417,
+      "text": "{\n  \"gaps\": [\n    {\n      \"artifact\": \"docs/PRD.md\",\n      \"issue\": \"Missing quantitative success metrics\",\n      \"verification\": \"Check for KPI definitions in Section 3\",\n      \"priority\": \"P0\"\n    },\n    {\n      \"artifact\": \"docs/RESEARCH_PLAN.md\",\n      \"issue\": \"No sampling methodology defined\",\n      \"verification\": \"Verify population size and selection criteria\",\n      \"priority\": \"P0\"\n    },\n    {\n      \"artifact\": \"docs/SOURCES.md\",\n      \"issue\": \"Outdated third-party data references\",\n      \"verification\": \"Cross-reference publication dates with current year\",\n      \"priority\": \"P1\"\n    },\n    {\n      \"artifact\": \"docs/ARCHITECTURE.md\",\n      \"issue\": \"Data pipeline latency unaddressed\",\n      \"verification\": \"Review ETL flow diagrams for timeout handling\",\n      \"priority\": \"P1\"\n    },\n    {\n      \"artifact\": \"index.html\",\n      \"issue\": \"Broken navigation links to reports\",\n      \"verification\": \"Run link checker on all anchor tags\",\n      \"priority\": \"P2\"\n    }\n  ],\n  \"remediation_order\": [\n    \"Define KPIs in PRD\",\n    \"Update sampling methodology\",\n    \"Refresh source data citations\"\n  ]\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 186,
+        "total_tokens": 504,
+        "completion_tokens": 318,
+        "prompt_tokens_details": null
+      },
+      "latency_sec": 8.281,
+      "validation": {
+        "passed": true,
+        "errors": [],
+        "parse_ok": true
+      }
+    },
+    {
+      "id": "qa_audit_json",
+      "kind": "structured",
+      "run_index": 2,
+      "seed": 20260524,
+      "text": "{\n  \"gaps\": [\n    {\n      \"artifact\": \"docs/SOURCES.md\",\n      \"issue\": \"Missing primary data collection timestamps\",\n      \"verification\": \"Check file modification dates against survey dates\",\n      \"priority\": \"P0\"\n    },\n    {\n      \"artifact\": \"docs/RESEARCH_PLAN.md\",\n      \"issue\": \"No defined sample size justification\",\n      \"verification\": \"Review statistical power calculations section\",\n      \"priority\": \"P1\"\n    },\n    {\n      \"artifact\": \"docs/ARCHITECTURE.md\",\n      \"issue\": \"Lacks data pipeline error handling logic\",\n      \"verification\": \"Trace ingestion flow for failure scenarios\",\n      \"priority\": \"P0\"\n    },\n    {\n      \"artifact\": \"index.html\",\n      \"issue\": \"Dashboard missing interactive filters\",\n      \"verification\": \"Test UI controls for segment slicing\",\n      \"priority\": \"P2\"\n    },\n    {\n      \"artifact\": \"docs/PRD.md\",\n      \"issue\": \"Success metrics not quantified\",\n      \"verification\": \"Validate KPI definitions against business goals\",\n      \"priority\": \"P1\"\n    }\n  ],\n  \"remediation_order\": [\n    \"Update docs/ARCHITECTURE.md with error handling specs\",\n    \"Add timestamps and validation to docs/SOURCES.md\",\n    \"Define statistical power in docs/RESEARCH_PLAN.md\"\n  ]\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 186,
+        "total_tokens": 516,
+        "completion_tokens": 330,
+        "prompt_tokens_details": null
+      },
+      "latency_sec": 8.618,
+      "validation": {
+        "passed": true,
+        "errors": [],
+        "parse_ok": true
+      }
+    },
+    {
+      "id": "qa_audit_json",
+      "kind": "structured",
+      "run_index": 3,
+      "seed": 20260631,
+      "text": "{\n  \"gaps\": [\n    {\n      \"artifact\": \"docs/PRD.md\",\n      \"issue\": \"Missing quantitative success metrics\",\n      \"verification\": \"Check for KPI definitions and target thresholds\",\n      \"priority\": \"P0\"\n    },\n    {\n      \"artifact\": \"docs/SOURCES.md\",\n      \"issue\": \"No data freshness timestamps\",\n      \"verification\": \"Validate collection dates for all cited datasets\",\n      \"priority\": \"P1\"\n    },\n    {\n      \"artifact\": \"docs/ARCHITECTURE.md\",\n      \"issue\": \"Undefined data ingestion pipeline\",\n      \"verification\": \"Review ETL flow diagrams and error handling logic\",\n      \"priority\": \"P0\"\n    },\n    {\n      \"artifact\": \"index.html\",\n      \"issue\": \"Broken visualization chart links\",\n      \"verification\": \"Run automated link checker on dashboard assets\",\n      \"priority\": \"P1\"\n    },\n    {\n      \"artifact\": \"docs/RESEARCH_PLAN.md\",\n      \"issue\": \"Incomplete competitor analysis scope\",\n      \"verification\": \"Cross-reference target list with market segment map\",\n      \"priority\": \"P2\"\n    }\n  ],\n  \"remediation_order\": [\n    \"docs/PRD.md\",\n    \"docs/ARCHITECTURE.md\",\n    \"docs/SOURCES.md\",\n    \"index.html\",\n    \"docs/RESEARCH_PLAN.md\"\n  ]\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 186,
+        "total_tokens": 519,
+        "completion_tokens": 333,
+        "prompt_tokens_details": null
+      },
+      "latency_sec": 8.457,
+      "validation": {
+        "passed": true,
+        "errors": [],
+        "parse_ok": true
+      }
+    },
+    {
+      "id": "finance_ledger_module",
+      "kind": "code",
+      "run_index": 3,
+      "seed": 20260636,
+      "text": "from datetime import datetime\nfrom typing import Optional\n\n\nclass FinanceLedger:\n    def __init__(self, budgets: Optional[dict[str, float]] = None):\n        self.budgets = budgets or {}\n        self._transactions: list[dict] = []\n\n    def add_transaction(self, tx: dict) -> bool:\n        try:\n            amount = tx.get(\"amount\")\n            tx_type = tx.get(\"type\")\n            category = tx.get(\"category\")\n            date_str = tx.get(\"date\")\n\n            if not isinstance(amount, (int, float)) or amount <= 0:\n                return False\n            if tx_type not in (\"income\", \"expense\"):\n                return False\n            if not isinstance(category, str) or not category.strip():\n                return False\n            if not isinstance(date_str, str):\n                return False\n            try:\n                datetime.strptime(date_str, \"%Y-%m-%d\")\n            except ValueError:\n                return False\n\n            normalized = {\n                \"amount\": round(float(amount), 2),\n                \"type\": tx_type.lower(),\n                \"category\": category.strip(),\n                \"date\": date_str\n            }\n            self._transactions.append(normalized)\n            return True\n        except Exception:\n            return False\n\n    def month_summary(self, month: str) -> dict:\n        if not isinstance(month, str) or len(month) != 7:\n            return {\n                \"income_total\": 0.0,\n                \"expense_total\": 0.0,\n                \"net_total\": 0.0,\n                \"category_expense\": {},\n                \"overspent_categories\": [],\n                \"transaction_count\": 0\n            }\n\n        income_total = 0.0\n        expense_total = 0.0\n        category_expense: dict[str, float] = {}\n        transaction_count = 0\n\n        for tx in self._transactions:\n            if tx[\"date\"].startswith(month):\n                transaction_count += 1\n                if tx[\"type\"] == \"income\":\n                    income_total += tx[\"amount\"]\n                elif tx[\"type\"] == \"expense\":\n                    expense_total += tx[\"amount\"]\n                    cat = tx[\"category\"]\n                    category_expense[cat] = category_expense.get(cat, 0.0) + tx[\"amount\"]\n\n        net_total = round(income_total - expense_total, 2)\n        overspent_categories = []\n        for cat, total in category_expense.items():\n            budget = self.budgets.get(cat, 0.0)\n            if total > budget:\n                overspent_categories.append({\n                    \"category\": cat,\n                    \"overspend\": round(total - budget, 2)\n                })\n\n        overspent_categories.sort(key=lambda x: (-x[\"overspend\"], x[\"category\"]))\n\n        return {\n            \"income_total\": round(income_total, 2),\n            \"expense_total\": round(expense_total, 2),\n            \"net_total\": net_total,\n            \"category_expense\": {k: round(v, 2) for k, v in category_expense.items()},\n            \"overspent_categories\": overspent_categories,\n            \"transaction_count\": transaction_count\n        }\n\n    def daily_balance_series(self, month: str) -> list[dict]:\n        if not isinstance(month, str) or len(month) != 7:\n            return []\n\n        daily_net: dict[str, float] = {}\n        for tx in self._transactions:\n            if tx[\"date\"].startswith(month):\n                current = daily_net.get(tx[\"date\"], 0.0)\n                if tx[\"type\"] == \"income\":\n                    current += tx[\"amount\"]\n                else:\n                    current -= tx[\"amount\"]\n                daily_net[tx[\"date\"]] = current\n\n        sorted_dates = sorted(daily_net.keys())\n        cumulative = 0.0\n        result = []\n        for date in sorted_dates:\n            cumulative += daily_net[date]\n            result.append({\n                \"date\": date,\n                \"net\": round(cumulative, 2)\n            })\n        return result\n\n    def export_rows(self) -> list[dict]:\n        return sorted(\n            self._transactions,\n            key=lambda x: (x[\"date\"], x[\"category\"], x[\"type\"], x[\"amount\"])\n        )",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 418,
+        "total_tokens": 1374,
+        "completion_tokens": 956,
+        "prompt_tokens_details": null
+      },
+      "latency_sec": 24.313,
+      "validation": {
+        "passed": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "research_evidence_module",
+      "kind": "code",
+      "run_index": 2,
+      "seed": 20260530,
+      "text": "def normalize_source_record(record: dict) -> dict | None:\n    try:\n        title = record.get(\"title\")\n        url = record.get(\"url\")\n        kind = record.get(\"kind\")\n        freshness_days = record.get(\"freshness_days\")\n        credibility = record.get(\"credibility\")\n        tags = record.get(\"tags\")\n\n        if not isinstance(title, str) or not title.strip():\n            return None\n        if not isinstance(url, str) or not url.strip():\n            return None\n        if not isinstance(kind, str) or kind.lower() not in (\"paid\", \"owned\", \"earned\", \"internal\"):\n            return None\n        if not isinstance(freshness_days, int) or freshness_days < 0:\n            return None\n        if not isinstance(credibility, int) or credibility < 1 or credibility > 5:\n            return None\n        if not isinstance(tags, list) or not all(isinstance(t, str) and t.strip() for t in tags):\n            return None\n\n        normalized_tags = sorted(set(t.strip().lower() for t in tags))\n\n        return {\n            \"title\": title.strip(),\n            \"url\": url.strip().lower(),\n            \"kind\": kind.lower(),\n            \"freshness_days\": freshness_days,\n            \"credibility\": credibility,\n            \"tags\": normalized_tags\n        }\n    except Exception:\n        return None\n\ndef score_source(record: dict) -> int:\n    kind_bonus = {\n        \"internal\": 8,\n        \"owned\": 5,\n        \"earned\": 3,\n        \"paid\": 1\n    }\n    base = record[\"credibility\"] * 20\n    freshness = max(0, 30 - record[\"freshness_days\"] // 7)\n    bonus = kind_bonus.get(record[\"kind\"], 0)\n    return base + freshness + bonus\n\ndef build_evidence_board(records: list[dict]) -> dict:\n    normalized_records = []\n    for record in records:\n        normalized = normalize_source_record(record)\n        if normalized:\n            normalized_records.append(normalized)\n\n    seen = {}\n    for record in normalized_records:\n        url = record[\"url\"]\n        score = score_source(record)\n        if url not in seen:\n            seen[url] = (score, record[\"freshness_days\"], record[\"title\"], record)\n        else:\n            existing_score, existing_freshness, existing_title, existing_record = seen[url]\n            if score > existing_score:\n                seen[url] = (score, record[\"freshness_days\"], record[\"title\"], record)\n            elif score == existing_score:\n                if record[\"freshness_days\"] < existing_freshness:\n                    seen[url] = (score, record[\"freshness_days\"], record[\"title\"], record)\n                elif record[\"freshness_days\"] == existing_freshness:\n                    if record[\"title\"] < existing_title:\n                        seen[url] = (score, record[\"freshness_days\"], record[\"title\"], record)\n\n    kept_records = [item[3] for item in seen.values()]\n\n    total_sources = len(kept_records)\n\n    scored_records = []\n    for record in kept_records:\n        scored_records.append({\n            \"title\": record[\"title\"],\n            \"url\": record[\"url\"],\n            \"score\": score_source(record),\n            \"freshness_days\": record[\"freshness_days\"]\n        })\n\n    scored_records.sort(key=lambda x: (-x[\"score\"], x[\"freshness_days\"], x[\"title\"]))\n    top_sources = [{\"title\": r[\"title\"], \"url\": r[\"url\"], \"score\": r[\"score\"]} for r in scored_records[:3]]\n\n    tag_counts = {}\n    for record in kept_records:\n        for tag in record[\"tags\"]:\n            tag_counts[tag] = tag_counts.get(tag, 0) + 1\n\n    weak_tags = sorted([tag for tag, count in tag_counts.items() if count == 1])\n\n    kinds_breakdown = {}\n    for record in kept_records:\n        kind = record[\"kind\"]\n        kinds_breakdown[kind] = kinds_breakdown.get(kind, 0) + 1\n\n    return {\n        \"total_sources\": total_sources,\n        \"top_sources\": top_sources,\n        \"tag_counts\": tag_counts,\n        \"weak_tags\": weak_tags,\n        \"kinds_breakdown\": kinds_breakdown\n    }",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 442,
+        "total_tokens": 1416,
+        "completion_tokens": 974,
+        "prompt_tokens_details": null
+      },
+      "latency_sec": 24.772,
+      "validation": {
+        "passed": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "checkout_plan_json",
+      "kind": "structured",
+      "run_index": 1,
+      "seed": 20260418,
+      "text": "{\n  \"components\": [\n    {\n      \"name\": \"CartStep\",\n      \"responsibility\": \"Displays selected items, calculates totals, and allows quantity adjustments before proceeding.\"\n    },\n    {\n      \"name\": \"CheckoutDetailsStep\",\n      \"responsibility\": \"Collects shipping address and payment card details with real-time validation.\"\n    },\n    {\n      \"name\": \"ConfirmationStep\",\n      \"responsibility\": \"Renders the final order summary and a printable invoice preview.\"\n    }\n  ],\n  \"state_fields\": [\n    \"cartItems\",\n    \"shippingAddress\",\n    \"paymentMethod\",\n    \"orderTotal\",\n    \"currentStep\",\n    \"isProcessing\"\n  ],\n  \"validations\": [\n    \"Cart must contain at least one item with positive quantity.\",\n    \"Shipping address must have non-empty street, city, and postal code.\",\n    \"Email address must match standard RFC 5322 format.\",\n    \"Credit card number must pass Luhn algorithm check.\",\n    \"Card expiry date must be in the future.\"\n  ],\n  \"failure_states\": [\n    \"Network timeout during payment gateway handshake.\",\n    \"Payment declined due to insufficient funds or fraud detection.\",\n    \"Inventory stock depleted after validation but before final commit.\",\n    \"Session expired due to inactivity during multi-step process.\"\n  ],\n  \"bug_prone_areas\": [\n    \"State synchronization between global store and local component state when using React via CDN.\",\n    \"Floating point arithmetic errors in currency calculations for order totals.\",\n    \"Race conditions when user rapidly switches steps or submits form multiple times",
+      "finish_reason": "length",
+      "usage": {
+        "prompt_tokens": 176,
+        "total_tokens": 536,
+        "completion_tokens": 360,
+        "prompt_tokens_details": null
+      },
+      "latency_sec": 9.067,
+      "validation": {
+        "passed": false,
+        "errors": [
+          "json_decode_error:Expecting ',' delimiter"
+        ],
+        "parse_ok": false
+      }
+    },
+    {
+      "id": "checkout_plan_json",
+      "kind": "structured",
+      "run_index": 2,
+      "seed": 20260525,
+      "text": "{\n  \"components\": [\n    {\n      \"name\": \"CartReviewStep\",\n      \"responsibility\": \"Display selected items, calculate totals, and allow quantity adjustments before proceeding to checkout.\"\n    },\n    {\n      \"name\": \"PaymentDetailsStep\",\n      \"responsibility\": \"Collect shipping address and credit card information with real-time validation.\"\n    },\n    {\n      \"name\": \"OrderConfirmationStep\",\n      \"responsibility\": \"Render final invoice preview, generate order ID, and provide success messaging.\"\n    }\n  ],\n  \"state_fields\": [\n    \"cartItems\",\n    \"shippingAddress\",\n    \"paymentCardDetails\",\n    \"currentStep\",\n    \"isProcessing\",\n    \"orderConfirmationId\"\n  ],\n  \"validations\": [\n    \"Cart must contain at least one item with quantity greater than zero\",\n    \"Shipping address must include valid street, city, and postal code format\",\n    \"Credit card number must pass Luhn algorithm check\",\n    \"Expiration date must be in the future\",\n    \"CVV must be exactly 3 or 4 numeric digits\"\n  ],\n  \"failure_states\": [\n    \"Network timeout during payment gateway handshake\",\n    \"Invalid card declined by issuing bank\",\n    \"Inventory stock depleted between cart and confirmation\",\n    \"Browser session expired during multi-step process\"\n  ],\n  \"bug_prone_areas\": [\n    \"State synchronization between CDN-loaded React components and vanilla JS modules\",\n    \"Handling race conditions when user modifies cart while payment is processing\",\n    \"Cross-origin resource sharing (CORS) errors when fetching invoice data from",
+      "finish_reason": "length",
+      "usage": {
+        "prompt_tokens": 176,
+        "total_tokens": 536,
+        "completion_tokens": 360,
+        "prompt_tokens_details": null
+      },
+      "latency_sec": 8.946,
+      "validation": {
+        "passed": false,
+        "errors": [
+          "json_decode_error:Expecting ',' delimiter"
+        ],
+        "parse_ok": false
+      }
+    },
+    {
+      "id": "checkout_plan_json",
+      "kind": "structured",
+      "run_index": 3,
+      "seed": 20260632,
+      "text": "{\n  \"components\": [\n    {\n      \"name\": \"CartSummary\",\n      \"responsibility\": \"Renders the current order items, calculates totals, and allows quantity adjustments before checkout.\"\n    },\n    {\n      \"name\": \"CheckoutForm\",\n      \"responsibility\": \"Manages the address and payment input fields, handles form submission, and validates user data.\"\n    },\n    {\n      \"name\": \"InvoicePreview\",\n      \"responsibility\": \"Displays the final order confirmation, generates a printable invoice view, and shows the order ID.\"\n    }\n  ],\n  \"state_fields\": [\n    \"cartItems\",\n    \"shippingAddress\",\n    \"paymentDetails\",\n    \"currentStep\",\n    \"orderStatus\",\n    \"formErrors\"\n  ],\n  \"validations\": [\n    \"Email format validation for contact information\",\n    \"Credit card number Luhn algorithm check\",\n    \"Required field checks for all address inputs\",\n    \"Minimum cart total threshold check\",\n    \"Stock availability verification for selected items\"\n  ],\n  \"failure_states\": [\n    \"Payment gateway timeout or connection loss\",\n    \"Invalid credit card number or expired card\",\n    \"Insufficient stock detected during final processing\",\n    \"Network interruption during order submission\"\n  ],\n  \"bug_prone_areas\": [\n    \"Race conditions when updating cart totals while changing quantities\",\n    \"State synchronization issues between form inputs and validation logic\",\n    \"Loss of unsaved form data on accidental page refresh\",\n    \"Incorrect currency formatting due to locale mismatches\"\n  ]\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 176,
+        "total_tokens": 530,
+        "completion_tokens": 354,
+        "prompt_tokens_details": null
+      },
+      "latency_sec": 8.797,
+      "validation": {
+        "passed": true,
+        "errors": [],
+        "parse_ok": true
+      }
+    },
+    {
+      "id": "finance_prd_json",
+      "kind": "structured",
+      "run_index": 1,
+      "seed": 20260419,
+      "text": "{\n  \"target_users\": [\"Young professionals managing student loans\", \"Families tracking household expenses\", \"Freelancers monitoring irregular income\"],\n  \"core_scenarios\": [\"Recording daily transactions via mobile app\", \"Setting monthly spending limits per category\", \"Reviewing end-of-month financial health report\"],\n  \"mvp_scope\": {\n    \"tracking\": [\"Add income and expense entries with date and amount\", \"Categorize transactions automatically or manually\", \"Edit or delete past transaction records\"],\n    \"budgets\": [\"Create custom budget categories\", \"Set monthly spending limits\", \"Visualize remaining budget progress\"],\n    \"reports\": [\"Generate monthly summary charts\", \"Compare actual vs budgeted spending\", \"Show top spending categories\"],\n    \"overview\": [\"Display total balance across accounts\", \"Show recent transaction list\", \"Highlight upcoming bills\"],\n    \"reminders\": [\"Notify users before bill due dates\", \"Alert when budget limits are exceeded\", \"Prompt for daily transaction entry\"],\n    \"export\": [\"Download transaction history as CSV\", \"Export monthly reports as PDF\"]\n  },\n  \"non_functional_requirements\": [\"Data encryption at rest and in transit\", \"Sub-second load time for dashboard\", \"Offline mode for transaction entry\", \"99.9% uptime availability\"],\n  \"risks\": [\"Low user adoption due to manual entry friction\", \"Data privacy concerns affecting trust\", \"Integration failures with bank APIs\"],\n  \"milestones\": [\"Complete core transaction tracking module\", \"Launch budget and reminder features\", \"Release public beta with export functionality\"]\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 243,
+        "total_tokens": 572,
+        "completion_tokens": 329,
+        "prompt_tokens_details": null
+      },
+      "latency_sec": 8.193,
+      "validation": {
+        "passed": true,
+        "errors": [],
+        "parse_ok": true
+      }
+    },
+    {
+      "id": "research_evidence_module",
+      "kind": "code",
+      "run_index": 3,
+      "seed": 20260637,
+      "text": "import copy\n\ndef normalize_source_record(record):\n    if not isinstance(record, dict):\n        return None\n    required_keys = {\"title\", \"url\", \"kind\", \"freshness_days\", \"credibility\", \"tags\"}\n    if not required_keys.issubset(record.keys()):\n        return None\n\n    title = record.get(\"title\")\n    if not isinstance(title, str) or not title.strip():\n        return None\n    title = title.strip()\n\n    url = record.get(\"url\")\n    if not isinstance(url, str) or not url.strip():\n        return None\n    url = url.strip().lower()\n\n    kind = record.get(\"kind\")\n    if not isinstance(kind, str):\n        return None\n    kind = kind.lower()\n    if kind not in {\"paid\", \"owned\", \"earned\", \"internal\"}:\n        return None\n\n    freshness_days = record.get(\"freshness_days\")\n    if not isinstance(freshness_days, int) or freshness_days < 0:\n        return None\n\n    credibility = record.get(\"credibility\")\n    if not isinstance(credibility, int) or credibility < 1 or credibility > 5:\n        return None\n\n    tags = record.get(\"tags\")\n    if not isinstance(tags, list):\n        return None\n    normalized_tags = []\n    for tag in tags:\n        if not isinstance(tag, str):\n            return None\n        trimmed = tag.strip()\n        if not trimmed:\n            return None\n        normalized_tags.append(trimmed.lower())\n    normalized_tags = sorted(list(set(normalized_tags)))\n\n    return {\n        \"title\": title,\n        \"url\": url,\n        \"kind\": kind,\n        \"freshness_days\": freshness_days,\n        \"credibility\": credibility,\n        \"tags\": normalized_tags\n    }\n\ndef score_source(record):\n    credibility = record[\"credibility\"]\n    freshness_days = record[\"freshness_days\"]\n    kind = record[\"kind\"]\n\n    kind_bonus = {\"internal\": 8, \"owned\": 5, \"earned\": 3, \"paid\": 1}\n\n    base_score = credibility * 20\n    freshness_score = max(0, 30 - freshness_days // 7)\n    bonus = kind_bonus[kind]\n\n    return base_score + freshness_score + bonus\n\ndef build_evidence_board(records):\n    normalized_records = []\n    for record in records:\n        norm = normalize_source_record(record)\n        if norm is not None:\n            normalized_records.append(norm)\n\n    unique_records = {}\n    for record in normalized_records:\n        url = record[\"url\"]\n        score = score_source(record)\n        record_with_score = copy.deepcopy(record)\n        record_with_score[\"_score\"] = score\n\n        if url in unique_records:\n            existing = unique_records[url]\n            existing_score = existing[\"_score\"]\n            existing_freshness = existing[\"freshness_days\"]\n            existing_title = existing[\"title\"]\n\n            current_score = record_with_score[\"_score\"]\n            current_freshness = record_with_score[\"freshness_days\"]\n            current_title = record_with_score[\"title\"]\n\n            replace = False\n            if current_score > existing_score:\n                replace = True\n            elif current_score == existing_score:\n                if current_freshness < existing_freshness:\n                    replace = True\n                elif current_freshness == existing_freshness:\n                    if current_title < existing_title:\n                        replace = True\n            if replace:\n                unique_records[url] = record_with_score\n        else:\n            unique_records[url] = record_with_score\n\n    kept_records = list(unique_records.values())\n\n    kept_records.sort(key=lambda x: (-x[\"_score\"], x[\"freshness_days\"], x[\"title\"]))\n\n    top_sources = []\n    for r in kept_records[:3]:\n        top_sources.append({\n            \"title\": r[\"title\"],\n            \"url\": r[\"url\"],\n            \"score\": r[\"_score\"]\n        })\n\n    tag_counts = {}\n    for r in kept_records:\n        for tag in r[\"tags\"]:\n            tag_counts[tag] = tag_counts.get(tag, 0) + 1\n\n    weak_tags = sorted([tag for tag, count in tag_counts.items() if count == 1])\n\n    kinds_breakdown = {}\n    for r in kept_records:\n        kind = r[\"kind\"]\n        kinds_breakdown[kind] = kinds_breakdown.get(kind, 0) + 1\n\n    return {\n        \"total_sources\": len(kept_records),\n        \"top_sources\": top_sources,\n        \"tag_counts\": tag_counts,\n        \"weak_tags\": weak_tags,\n        \"kinds_breakdown\": kinds_breakdown\n    }",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 442,
+        "total_tokens": 1482,
+        "completion_tokens": 1040,
+        "prompt_tokens_details": null
+      },
+      "latency_sec": 26.053,
+      "validation": {
+        "passed": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "finance_prd_json",
+      "kind": "structured",
+      "run_index": 3,
+      "seed": 20260633,
+      "text": "{\n  \"target_users\": [\"Individuals seeking basic budget control\", \"Freelancers managing irregular income\", \"Students tracking allowance and expenses\"],\n  \"core_scenarios\": [\"User logs daily expenses and income with category tags\", \"User sets monthly budget limits and receives overspending alerts\", \"User generates monthly financial report and exports data\"],\n  \"mvp_scope\": {\n    \"tracking\": [\"Manual entry of income and expense transactions\", \"Categorization of transactions via predefined tags\"],\n    \"budgets\": [\"Set monthly limits per category\", \"Visual progress bars for budget usage\"],\n    \"reports\": [\"Monthly summary of total income vs expenses\", \"Category-wise spending breakdown charts\"],\n    \"overview\": [\"Dashboard showing current balance across accounts\", \"Recent transaction history feed\"],\n    \"reminders\": [\"Push notifications for upcoming bill due dates\", \"Alerts when budget threshold is exceeded\"],\n    \"export\": [\"Download transaction history as CSV\", \"Export monthly reports as PDF\"]\n  },\n  \"non_functional_requirements\": [\"Data encryption at rest and in transit\", \"99.9% uptime availability\", \"Sub-second load time for dashboard\", \"Responsive design for mobile and desktop\"],\n  \"risks\": [\"User adoption low due to manual entry friction\", \"Data loss during export process\", \"Inaccurate budget calculations due to edge cases\"],\n  \"milestones\": [\"Complete database schema and authentication\", \"Launch beta with tracking and overview features\", \"Release full MVP with budgets, reports, and export\"]\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 243,
+        "total_tokens": 565,
+        "completion_tokens": 322,
+        "prompt_tokens_details": null
+      },
+      "latency_sec": 8.048,
+      "validation": {
+        "passed": true,
+        "errors": [],
+        "parse_ok": true
+      }
+    },
+    {
+      "id": "finance_architecture_json",
+      "kind": "structured",
+      "run_index": 1,
+      "seed": 20260420,
+      "text": "{\n  \"modules\": [\n    {\"name\": \"TransactionManager\", \"role\": \"Handles CRUD operations for income and expenses\"},\n    {\"name\": \"BudgetController\", \"role\": \"Manages category limits and allocation rules\"},\n    {\"name\": \"ReportGenerator\", \"role\": \"Aggregates data for visualizations and summaries\"},\n    {\"name\": \"SecurityAuth\", \"role\": \"Manages user sessions and data encryption\"}\n  ],\n  \"data_flow\": [\n    \"User input to form validation\",\n    \"Validated data to local storage\",\n    \"Local data to chart rendering engine\",\n    \"Background sync to remote API\",\n    \"API response to local cache update\"\n  ],\n  \"storage\": {\n    \"offline_store\": \"IndexedDB with relational schema\",\n    \"preferences\": \"LocalStorage for theme and currency\",\n    \"sync_strategy\": \"Optimistic updates with conflict resolution\"\n  },\n  \"charts\": \"D3.js for interactive spending breakdowns\",\n  \"forms\": \"Real-time validation with regex and range constraints\",\n  \"error_handling\": [\n    \"Graceful fallback for offline API calls\",\n    \"User-friendly timeout alerts for sync failures\",\n    \"Data integrity checks before write operations\"\n  ],\n  \"extension_points\": [\n    \"Custom category plugin interface\",\n    \"Third-party bank import adapters\",\n    \"Export format handlers for CSV and PDF\"\n  ]\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 215,
+        "total_tokens": 531,
+        "completion_tokens": 316,
+        "prompt_tokens_details": null
+      },
+      "latency_sec": 7.905,
+      "validation": {
+        "passed": true,
+        "errors": [],
+        "parse_ok": true
+      }
+    },
+    {
+      "id": "finance_architecture_json",
+      "kind": "structured",
+      "run_index": 2,
+      "seed": 20260527,
+      "text": "{\n  \"modules\": [\n    {\"name\": \"TransactionManager\", \"role\": \"Handles CRUD operations for income and expenses\"},\n    {\"name\": \"BudgetController\", \"role\": \"Manages budget limits and category allocations\"},\n    {\"name\": \"ReportGenerator\", \"role\": \"Aggregates data for visual analytics\"},\n    {\"name\": \"AuthService\", \"role\": \"Manages user sessions and security tokens\"}\n  ],\n  \"data_flow\": [\n    \"User inputs transaction via form\",\n    \"Validation checks against schema constraints\",\n    \"Data persisted to IndexedDB\",\n    \"State updated in React Context\",\n    \"Charts re-render on data change\"\n  ],\n  \"storage\": {\n    \"offline_store\": \"IndexedDB with Dexie.js\",\n    \"preferences\": \"LocalStorage for theme and currency\",\n    \"sync_strategy\": \"Optimistic UI with background conflict resolution\"\n  },\n  \"charts\": \"Chart.js with responsive canvas rendering\",\n  \"forms\": \"React Hook Form with Zod validation schemas\",\n  \"error_handling\": [\n    \"Toast notifications for user-facing errors\",\n    \"Retry logic for failed network requests\",\n    \"Graceful degradation for missing data\"\n  ],\n  \"extension_points\": [\n    \"Custom category plugin system\",\n    \"External CSV import adapter\",\n    \"Third-party API webhook integration\"\n  ]\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 215,
+        "total_tokens": 521,
+        "completion_tokens": 306,
+        "prompt_tokens_details": null
+      },
+      "latency_sec": 7.699,
+      "validation": {
+        "passed": true,
+        "errors": [],
+        "parse_ok": true
+      }
+    },
+    {
+      "id": "finance_prd_json",
+      "kind": "structured",
+      "run_index": 2,
+      "seed": 20260526,
+      "text": "{\n  \"target_users\": [\n    \"Young professionals managing first salaries\",\n    \"Families tracking household expenses\",\n    \"Freelancers monitoring irregular income\"\n  ],\n  \"core_scenarios\": [\n    \"User records daily coffee purchase and assigns category\",\n    \"User sets monthly grocery budget and receives overspend alert\",\n    \"User generates end-of-month PDF report and exports to CSV\"\n  ],\n  \"mvp_scope\": {\n    \"tracking\": [\n      \"Manual entry of income and expenses with date and amount\",\n      \"Categorization of transactions into predefined tags\"\n    ],\n    \"budgets\": [\n      \"Creation of monthly limits per category\",\n      \"Visual progress bars showing spent vs. budgeted\"\n    ],\n    \"reports\": [\n      \"Monthly summary charts displaying spending by category\",\n      \"Income versus expense comparison graphs\"\n    ],\n    \"overview\": [\n      \"Dashboard showing total balance across all accounts\",\n      \"Recent transaction list with quick filters\"\n    ],\n    \"reminders\": [\n      \"Push notifications for upcoming bill due dates\",\n      \"Alerts when budget limits are exceeded\"\n    ],\n    \"export\": [\n      \"Download transaction history as CSV file\",\n      \"Generate monthly summary as PDF document\"\n    ]\n  },\n  \"non_functional_requirements\": [\n    \"Data encryption at rest and in transit\",\n    \"Sub-second load time for dashboard\",\n    \"Offline mode for transaction entry\",\n    \"99.9% uptime availability\"\n  ],\n  \"risks\": [\n    \"User data privacy breaches\",\n    \"Low user adoption due to manual entry friction\",\n    \"Inaccurate budget calculations from edge cases\"\n  ],\n  \"milestones\": [\n    \"Complete database schema and API design\",\n    \"Launch beta version with tracking and budget features\",\n    \"Release public MVP with reports and export capabilities\"\n  ]\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 243,
+        "total_tokens": 675,
+        "completion_tokens": 432,
+        "prompt_tokens_details": null
+      },
+      "latency_sec": 10.981,
+      "validation": {
+        "passed": true,
+        "errors": [],
+        "parse_ok": true
+      }
+    },
+    {
+      "id": "finance_architecture_json",
+      "kind": "structured",
+      "run_index": 3,
+      "seed": 20260634,
+      "text": "{\n  \"modules\": [\n    {\"name\": \"TransactionManager\", \"role\": \"Handles CRUD operations for financial transactions\"},\n    {\"name\": \"BudgetEngine\", \"role\": \"Calculates limits and tracks spending against categories\"},\n    {\"name\": \"ReportGenerator\", \"role\": \"Aggregates data for visualization and summaries\"},\n    {\"name\": \"AuthService\", \"role\": \"Manages user sessions and secure access\"}\n  ],\n  \"data_flow\": [\n    \"User inputs transaction data into form\",\n    \"TransactionManager validates and stores locally\",\n    \"BudgetEngine recalculates category limits\",\n    \"ReportGenerator updates chart components\",\n    \"AuthService syncs changes to cloud on connection\"\n  ],\n  \"storage\": {\n    \"offline_store\": \"IndexedDB for transaction history\",\n    \"preferences\": \"LocalStorage for UI settings and currency\",\n    \"sync_strategy\": \"Conflict-free replicated data types (CRDT)\"\n  },\n  \"charts\": \"Reactive bar and line charts using D3.js\",\n  \"forms\": \"Real-time validation with regex patterns and custom constraints\",\n  \"error_handling\": [\n    \"Graceful offline fallback with local queue\",\n    \"Network timeout retry with exponential backoff\",\n    \"Input sanitization to prevent injection attacks\"\n  ],\n  \"extension_points\": [\n    \"Custom category definition interface\",\n    \"Third-party bank import plugin hook\",\n    \"Custom report template engine\"\n  ]\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 215,
+        "total_tokens": 538,
+        "completion_tokens": 323,
+        "prompt_tokens_details": null
+      },
+      "latency_sec": 8.263,
+      "validation": {
+        "passed": true,
+        "errors": [],
+        "parse_ok": true
+      }
+    },
+    {
+      "id": "checkout_pricing_module",
+      "kind": "code",
+      "run_index": 1,
+      "seed": 20260421,
+      "text": "def normalize_email(email: str) -> str | None:\n    email = email.strip().lower()\n    if email.count('@') != 1:\n        return None\n    local, domain = email.split('@')\n    if not local or not domain:\n        return None\n    if '.' not in domain:\n        return None\n    return email\n\ndef validate_line_items(items: list[dict]) -> list[str]:\n    errors = set()\n    if not items:\n        errors.add('empty_items')\n        return sorted(errors)\n    for item in items:\n        if 'sku' not in item or not isinstance(item.get('sku'), str) or not item['sku']:\n            errors.add('missing_sku')\n        if 'qty' not in item or not isinstance(item['qty'], int) or item['qty'] < 1:\n            errors.add('invalid_qty')\n        if 'price' not in item or not isinstance(item['price'], (int, float)) or item['price'] < 0:\n            errors.add('invalid_price')\n    return sorted(errors)\n\ndef compute_checkout_totals(items: list[dict], coupon: str | None = None) -> dict:\n    errors = validate_line_items(items)\n    if errors:\n        raise ValueError(f\"Invalid items: {', '.join(errors)}\")\n    subtotal = 0.0\n    taxable_subtotal = 0.0\n    for item in items:\n        line_total = item['qty'] * item['price']\n        subtotal += line_total\n        if item.get('taxable', True):\n            taxable_subtotal += line_total\n    discount = 0.0\n    applied_coupon = None\n    if coupon == 'SAVE10':\n        discount = subtotal * 0.10\n        applied_coupon = 'SAVE10'\n    elif coupon == 'VIP20' and subtotal >= 100:\n        discount = subtotal * 0.20\n        applied_coupon = 'VIP20'\n    shipping = 0.0 if subtotal >= 80 or coupon == 'FREESHIP' else 9.99\n    if coupon == 'FREESHIP':\n        applied_coupon = 'FREESHIP'\n    tax = taxable_subtotal * 0.085\n    total = subtotal - discount + tax + shipping\n    return {\n        'subtotal': round(subtotal, 2),\n        'taxable_subtotal': round(taxable_subtotal, 2),\n        'discount': round(discount, 2),\n        'tax': round(tax, 2),\n        'shipping': round(shipping, 2),\n        'total': round(total, 2),\n        'applied_coupon': applied_coupon\n    }",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 426,
+        "total_tokens": 1028,
+        "completion_tokens": 602,
+        "prompt_tokens_details": null
+      },
+      "latency_sec": 15.155,
+      "validation": {
+        "passed": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "checkout_pricing_module",
+      "kind": "code",
+      "run_index": 2,
+      "seed": 20260528,
+      "text": "def normalize_email(email: str) -> str | None:\n    email = email.strip().lower()\n    if email.count('@') != 1:\n        return None\n    local, domain = email.split('@')\n    if not local or not domain:\n        return None\n    if '.' not in domain:\n        return None\n    return email\n\ndef validate_line_items(items: list[dict]) -> list[str]:\n    errors = set()\n    if not items:\n        errors.add('empty_items')\n        return sorted(errors)\n    for item in items:\n        if 'sku' not in item or not isinstance(item.get('sku'), str) or not item['sku']:\n            errors.add('missing_sku')\n        if 'qty' not in item or not isinstance(item['qty'], int) or item['qty'] < 1:\n            errors.add('invalid_qty')\n        if 'price' not in item or not isinstance(item['price'], (int, float)) or item['price'] < 0:\n            errors.add('invalid_price')\n    return sorted(errors)\n\ndef compute_checkout_totals(items: list[dict], coupon: str | None = None) -> dict:\n    errors = validate_line_items(items)\n    if errors:\n        raise ValueError(errors)\n    subtotal = 0.0\n    taxable_subtotal = 0.0\n    for item in items:\n        line_total = item['qty'] * item['price']\n        subtotal += line_total\n        if item.get('taxable', True):\n            taxable_subtotal += line_total\n    discount = 0.0\n    applied_coupon = None\n    if coupon == 'SAVE10':\n        discount = subtotal * 0.10\n        applied_coupon = 'SAVE10'\n    elif coupon == 'VIP20' and subtotal >= 100:\n        discount = subtotal * 0.20\n        applied_coupon = 'VIP20'\n    shipping = 0.0\n    if subtotal >= 80 or coupon == 'FREESHIP':\n        shipping = 0.0\n    else:\n        shipping = 9.99\n    if coupon == 'FREESHIP':\n        applied_coupon = 'FREESHIP'\n    tax = taxable_subtotal * 0.085\n    total = subtotal - discount + tax + shipping\n    return {\n        'subtotal': round(subtotal, 2),\n        'taxable_subtotal': round(taxable_subtotal, 2),\n        'discount': round(discount, 2),\n        'tax': round(tax, 2),\n        'shipping': round(shipping, 2),\n        'total': round(total, 2),\n        'applied_coupon': applied_coupon\n    }",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 426,
+        "total_tokens": 1035,
+        "completion_tokens": 609,
+        "prompt_tokens_details": null
+      },
+      "latency_sec": 15.325,
+      "validation": {
+        "passed": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "checkout_pricing_module",
+      "kind": "code",
+      "run_index": 3,
+      "seed": 20260635,
+      "text": "import math\n\ndef normalize_email(email: str) -> str | None:\n    email = email.strip().lower()\n    if email.count('@') != 1:\n        return None\n    at_index = email.index('@')\n    domain_part = email[at_index + 1:]\n    if '.' not in domain_part:\n        return None\n    return email\n\ndef validate_line_items(items: list[dict]) -> list[str]:\n    errors = set()\n    if not items:\n        errors.add('empty_items')\n    for item in items:\n        if not item.get('sku'):\n            errors.add('missing_sku')\n        qty = item.get('qty')\n        if not isinstance(qty, int) or qty < 1:\n            errors.add('invalid_qty')\n        price = item.get('price')\n        if not isinstance(price, (int, float)) or price < 0:\n            errors.add('invalid_price')\n    return sorted(errors)\n\ndef compute_checkout_totals(items: list[dict], coupon: str | None = None) -> dict:\n    errors = validate_line_items(items)\n    if errors:\n        raise ValueError(f\"Invalid items: {', '.join(errors)}\")\n    \n    subtotal = 0.0\n    taxable_subtotal = 0.0\n    \n    for item in items:\n        qty = item['qty']\n        price = item['price']\n        line_total = qty * price\n        subtotal += line_total\n        if item.get('taxable', True):\n            taxable_subtotal += line_total\n    \n    discount = 0.0\n    applied_coupon = None\n    \n    if coupon == 'SAVE10':\n        discount = subtotal * 0.10\n        applied_coupon = 'SAVE10'\n    elif coupon == 'VIP20' and subtotal >= 100:\n        discount = subtotal * 0.20\n        applied_coupon = 'VIP20'\n    \n    shipping = 0.0\n    if subtotal < 80 and coupon != 'FREESHIP':\n        shipping = 9.99\n    \n    tax = taxable_subtotal * 0.085\n    total = subtotal - discount + tax + shipping\n    \n    return {\n        'subtotal': round(subtotal, 2),\n        'taxable_subtotal': round(taxable_subtotal, 2),\n        'discount': round(discount, 2),\n        'tax': round(tax, 2),\n        'shipping': round(shipping, 2),\n        'total': round(total, 2),\n        'applied_coupon': applied_coupon\n    }",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 426,
+        "total_tokens": 1000,
+        "completion_tokens": 574,
+        "prompt_tokens_details": null
+      },
+      "latency_sec": 14.459,
+      "validation": {
+        "passed": false,
+        "errors": [
+          "exception:AssertionError:free_applied: expected 'FREESHIP', got None"
+        ]
+      }
+    },
+    {
+      "id": "finance_ledger_module",
+      "kind": "code",
+      "run_index": 1,
+      "seed": 20260422,
+      "text": "from datetime import datetime\nfrom typing import Any\n\nclass FinanceLedger:\n    def __init__(self, budgets: dict[str, float] | None = None):\n        self._budgets = budgets if budgets is not None else {}\n        self._transactions: list[dict] = []\n\n    def add_transaction(self, tx: dict) -> bool:\n        try:\n            amount = tx.get(\"amount\")\n            if not isinstance(amount, (int, float)) or amount <= 0:\n                return False\n\n            tx_type = tx.get(\"type\")\n            if tx_type not in (\"income\", \"expense\"):\n                return False\n\n            category = tx.get(\"category\")\n            if not isinstance(category, str) or not category.strip():\n                return False\n\n            date_str = tx.get(\"date\")\n            if not isinstance(date_str, str):\n                return False\n            try:\n                datetime.strptime(date_str, \"%Y-%m-%d\")\n            except ValueError:\n                return False\n\n            normalized = {\n                \"amount\": round(float(amount), 2),\n                \"type\": tx_type.lower(),\n                \"category\": category.strip(),\n                \"date\": date_str\n            }\n            self._transactions.append(normalized)\n            return True\n        except (TypeError, AttributeError):\n            return False\n\n    def month_summary(self, month: str) -> dict:\n        try:\n            datetime.strptime(month, \"%Y-%m\")\n        except ValueError:\n            return {\n                \"income_total\": 0.0,\n                \"expense_total\": 0.0,\n                \"net_total\": 0.0,\n                \"category_expense\": {},\n                \"overspent_categories\": [],\n                \"transaction_count\": 0\n            }\n\n        income_total = 0.0\n        expense_total = 0.0\n        category_expense: dict[str, float] = {}\n        transaction_count = 0\n\n        for tx in self._transactions:\n            if tx[\"date\"].startswith(month):\n                transaction_count += 1\n                if tx[\"type\"] == \"income\":\n                    income_total += tx[\"amount\"]\n                elif tx[\"type\"] == \"expense\":\n                    expense_total += tx[\"amount\"]\n                    cat = tx[\"category\"]\n                    category_expense[cat] = category_expense.get(cat, 0.0) + tx[\"amount\"]\n\n        net_total = income_total - expense_total\n\n        overspent_categories = []\n        for cat, total in category_expense.items():\n            budget = self._budgets.get(cat, 0.0)\n            if total > budget:\n                overspent_categories.append({\n                    \"category\": cat,\n                    \"overspend\": round(total - budget, 2)\n                })\n\n        overspent_categories.sort(key=lambda x: (-x[\"overspend\"], x[\"category\"]))\n\n        return {\n            \"income_total\": round(income_total, 2),\n            \"expense_total\": round(expense_total, 2),\n            \"net_total\": round(net_total, 2),\n            \"category_expense\": {k: round(v, 2) for k, v in category_expense.items()},\n            \"overspent_categories\": overspent_categories,\n            \"transaction_count\": transaction_count\n        }\n\n    def daily_balance_series(self, month: str) -> list[dict]:\n        try:\n            datetime.strptime(month, \"%Y-%m\")\n        except ValueError:\n            return []\n\n        relevant_txs = [tx for tx in self._transactions if tx[\"date\"].startswith(month)]\n        relevant_txs.sort(key=lambda x: x[\"date\"])\n\n        daily_net: dict[str, float] = {}\n        cumulative = 0.0\n\n        for tx in relevant_txs:\n            date = tx[\"date\"]\n            if tx[\"type\"] == \"income\":\n                cumulative += tx[\"amount\"]\n            else:\n                cumulative -= tx[\"amount\"]\n            daily_net[date] = round(cumulative, 2)\n\n        result = [{\"date\": date, \"net\": net} for date, net in daily_net.items()]\n        result.sort(key=lambda x: x[\"date\"])\n        return result\n\n    def export_rows(self) -> list[dict]:\n        return sorted(\n            self._transactions,\n            key=lambda x: (x[\"date\"], x[\"category\"], x[\"type\"], x[\"amount\"])\n        )",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 418,
+        "total_tokens": 1383,
+        "completion_tokens": 965,
+        "prompt_tokens_details": null
+      },
+      "latency_sec": 23.894,
+      "validation": {
+        "passed": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "research_evidence_module",
+      "kind": "code",
+      "run_index": 1,
+      "seed": 20260423,
+      "text": "def normalize_source_record(record: dict) -> dict | None:\n    if not isinstance(record, dict):\n        return None\n    title = record.get(\"title\")\n    url = record.get(\"url\")\n    kind = record.get(\"kind\")\n    freshness_days = record.get(\"freshness_days\")\n    credibility = record.get(\"credibility\")\n    tags = record.get(\"tags\")\n    if not isinstance(title, str) or not title.strip():\n        return None\n    if not isinstance(url, str) or not url.strip():\n        return None\n    if kind not in (\"paid\", \"owned\", \"earned\", \"internal\"):\n        return None\n    if not isinstance(freshness_days, int) or freshness_days < 0:\n        return None\n    if not isinstance(credibility, int) or not (1 <= credibility <= 5):\n        return None\n    if not isinstance(tags, list):\n        return None\n    normalized_tags = []\n    for tag in tags:\n        if not isinstance(tag, str) or not tag.strip():\n            return None\n        normalized_tags.append(tag.strip().lower())\n    if not normalized_tags:\n        return None\n    unique_tags = sorted(set(normalized_tags))\n    return {\n        \"title\": title.strip(),\n        \"url\": url.strip().lower(),\n        \"kind\": kind.lower(),\n        \"freshness_days\": freshness_days,\n        \"credibility\": credibility,\n        \"tags\": unique_tags\n    }\n\ndef score_source(record: dict) -> int:\n    credibility = record[\"credibility\"]\n    freshness_days = record[\"freshness_days\"]\n    kind = record[\"kind\"]\n    kind_bonus_map = {\"internal\": 8, \"owned\": 5, \"earned\": 3, \"paid\": 1}\n    base_score = credibility * 20\n    freshness_score = max(0, 30 - freshness_days // 7)\n    kind_bonus = kind_bonus_map.get(kind, 0)\n    return base_score + freshness_score + kind_bonus\n\ndef build_evidence_board(records: list[dict]) -> dict:\n    normalized_records = []\n    for record in records:\n        norm = normalize_source_record(record)\n        if norm is not None:\n            normalized_records.append(norm)\n    url_map = {}\n    for record in normalized_records:\n        url = record[\"url\"]\n        if url not in url_map:\n            url_map[url] = record\n        else:\n            existing = url_map[url]\n            existing_score = score_source(existing)\n            new_score = score_source(record)\n            if new_score > existing_score:\n                url_map[url] = record\n            elif new_score == existing_score:\n                if record[\"freshness_days\"] < existing[\"freshness_days\"]:\n                    url_map[url] = record\n                elif record[\"freshness_days\"] == existing[\"freshness_days\"]:\n                    if record[\"title\"] < existing[\"title\"]:\n                        url_map[url] = record\n    kept_records = list(url_map.values())\n    total_sources = len(kept_records)\n    scored_records = []\n    for r in kept_records:\n        scored_records.append({\n            \"title\": r[\"title\"],\n            \"url\": r[\"url\"],\n            \"score\": score_source(r),\n            \"freshness_days\": r[\"freshness_days\"]\n        })\n    scored_records.sort(key=lambda x: (-x[\"score\"], x[\"freshness_days\"], x[\"title\"]))\n    top_sources = [{\"title\": r[\"title\"], \"url\": r[\"url\"], \"score\": r[\"score\"]} for r in scored_records[:3]]\n    tag_counts = {}\n    for r in kept_records:\n        for tag in r[\"tags\"]:\n            tag_counts[tag] = tag_counts.get(tag, 0) + 1\n    weak_tags = sorted([tag for tag, count in tag_counts.items() if count == 1])\n    kinds_breakdown = {}\n    for r in kept_records:\n        kind = r[\"kind\"]\n        kinds_breakdown[kind] = kinds_breakdown.get(kind, 0) + 1\n    return {\n        \"total_sources\": total_sources,\n        \"top_sources\": top_sources,\n        \"tag_counts\": tag_counts,\n        \"weak_tags\": weak_tags,\n        \"kinds_breakdown\": kinds_breakdown\n    }",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 442,
+        "total_tokens": 1400,
+        "completion_tokens": 958,
+        "prompt_tokens_details": null
+      },
+      "latency_sec": 23.435,
+      "validation": {
+        "passed": false,
+        "errors": [
+          "exception:AssertionError:normalize_source_record: expected {'title': 'Gartner Report', 'url': 'https://example.com/a', 'kind': 'owned', 'freshness_days': 5, 'credibility': 4, 'tags': ['ai', 'market']}, got None"
+        ]
+      }
+    },
+    {
+      "id": "finance_ledger_module",
+      "kind": "code",
+      "run_index": 2,
+      "seed": 20260529,
+      "text": "from datetime import datetime\nfrom typing import Optional\n\nclass FinanceLedger:\n    def __init__(self, budgets: Optional[dict[str, float]] = None):\n        self.budgets = {k: float(v) for k, v in (budgets or {}).items()}\n        self.transactions: list[dict] = []\n\n    def add_transaction(self, tx: dict) -> bool:\n        if not isinstance(tx, dict):\n            return False\n        required_keys = {'amount', 'type', 'category', 'date'}\n        if not required_keys.issubset(tx.keys()):\n            return False\n        amount = tx.get('amount')\n        if not isinstance(amount, (int, float)) or amount <= 0:\n            return False\n        tx_type = tx.get('type')\n        if not isinstance(tx_type, str) or tx_type.lower() not in ('income', 'expense'):\n            return False\n        category = tx.get('category')\n        if not isinstance(category, str) or not category.strip():\n            return False\n        date_str = tx.get('date')\n        if not isinstance(date_str, str):\n            return False\n        try:\n            datetime.strptime(date_str, '%Y-%m-%d')\n        except ValueError:\n            return False\n        normalized = {\n            'amount': round(float(amount), 2),\n            'type': tx_type.lower(),\n            'category': category.strip(),\n            'date': date_str\n        }\n        self.transactions.append(normalized)\n        return True\n\n    def month_summary(self, month: str) -> dict:\n        if not isinstance(month, str) or len(month) != 7 or month[4] != '-':\n            return {\n                'income_total': 0.0,\n                'expense_total': 0.0,\n                'net_total': 0.0,\n                'category_expense': {},\n                'overspent_categories': [],\n                'transaction_count': 0\n            }\n        income_total = 0.0\n        expense_total = 0.0\n        category_expense: dict[str, float] = {}\n        count = 0\n        for tx in self.transactions:\n            if tx['date'].startswith(month):\n                count += 1\n                if tx['type'] == 'income':\n                    income_total += tx['amount']\n                else:\n                    expense_total += tx['amount']\n                    cat = tx['category']\n                    category_expense[cat] = category_expense.get(cat, 0.0) + tx['amount']\n        net_total = income_total - expense_total\n        overspent = []\n        for cat, total in category_expense.items():\n            budget = self.budgets.get(cat, 0.0)\n            if total > budget:\n                overspent.append({\n                    'category': cat,\n                    'overspend': round(total - budget, 2)\n                })\n        overspent.sort(key=lambda x: (-x['overspend'], x['category']))\n        return {\n            'income_total': round(income_total, 2),\n            'expense_total': round(expense_total, 2),\n            'net_total': round(net_total, 2),\n            'category_expense': {k: round(v, 2) for k, v in category_expense.items()},\n            'overspent_categories': overspent,\n            'transaction_count': count\n        }\n\n    def daily_balance_series(self, month: str) -> list[dict]:\n        if not isinstance(month, str) or len(month) != 7 or month[4] != '-':\n            return []\n        daily_map: dict[str, float] = {}\n        for tx in self.transactions:\n            if tx['date'].startswith(month):\n                daily_map[tx['date']] = daily_map.get(tx['date'], 0.0)\n                if tx['type'] == 'income':\n                    daily_map[tx['date']] += tx['amount']\n                else:\n                    daily_map[tx['date']] -= tx['amount']\n        sorted_dates = sorted(daily_map.keys())\n        cumulative = 0.0\n        result = []\n        for date in sorted_dates:\n            cumulative += daily_map[date]\n            result.append({\n                'date': date,\n                'net': round(cumulative, 2)\n            })\n        return result\n\n    def export_rows(self) -> list[dict]:\n        return sorted(\n            self.transactions,\n            key=lambda x: (x['date'], x['category'], x['type'], x['amount'])\n        )",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 418,
+        "total_tokens": 1433,
+        "completion_tokens": 1015,
+        "prompt_tokens_details": null
+      },
+      "latency_sec": 24.83,
+      "validation": {
+        "passed": true,
+        "errors": []
+      }
+    }
+  ]
+}

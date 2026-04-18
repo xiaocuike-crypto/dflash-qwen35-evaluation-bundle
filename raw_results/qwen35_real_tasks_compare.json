@@ -1,0 +1,163 @@
+{
+  "baseline_service": "baseline_obj",
+  "candidate_service": "dflash_obj",
+  "summary": {
+    "baseline_structured_passes": {
+      "default": 2,
+      "greedy_1": 1,
+      "greedy_2": 1
+    },
+    "candidate_structured_passes": {
+      "default": 3,
+      "greedy_1": 2,
+      "greedy_2": 2
+    },
+    "baseline_code_passes": {
+      "greedy_1": 2,
+      "greedy_2": 2
+    },
+    "candidate_code_passes": {
+      "greedy_1": 2,
+      "greedy_2": 2
+    },
+    "baseline_structured_self_exact": 4,
+    "candidate_structured_self_exact": 4,
+    "baseline_code_self_exact": 3,
+    "candidate_code_self_exact": 3,
+    "cross_service_structured_greedy_exact": 0,
+    "cross_service_code_greedy_exact": 2
+  },
+  "structured_diffs": [
+    {
+      "id": "qa_audit_json",
+      "default": {
+        "left_passed": false,
+        "right_passed": false,
+        "left_finish_reason": "length",
+        "right_finish_reason": "length"
+      },
+      "greedy_1": {
+        "left_passed": false,
+        "right_passed": false,
+        "left_finish_reason": "length",
+        "right_finish_reason": "length"
+      },
+      "greedy_2": {
+        "left_passed": false,
+        "right_passed": false,
+        "left_finish_reason": "length",
+        "right_finish_reason": "length"
+      }
+    },
+    {
+      "id": "checkout_plan_json",
+      "default": {
+        "left_passed": true,
+        "right_passed": true,
+        "left_finish_reason": "stop",
+        "right_finish_reason": "stop"
+      },
+      "greedy_1": {
+        "left_passed": true,
+        "right_passed": true,
+        "left_finish_reason": "stop",
+        "right_finish_reason": "stop"
+      },
+      "greedy_2": {
+        "left_passed": true,
+        "right_passed": true,
+        "left_finish_reason": "stop",
+        "right_finish_reason": "stop"
+      }
+    },
+    {
+      "id": "finance_prd_json",
+      "default": {
+        "left_passed": false,
+        "right_passed": true,
+        "left_finish_reason": "length",
+        "right_finish_reason": "stop"
+      },
+      "greedy_1": {
+        "left_passed": false,
+        "right_passed": false,
+        "left_finish_reason": "length",
+        "right_finish_reason": "length"
+      },
+      "greedy_2": {
+        "left_passed": false,
+        "right_passed": false,
+        "left_finish_reason": "length",
+        "right_finish_reason": "length"
+      }
+    },
+    {
+      "id": "finance_architecture_json",
+      "default": {
+        "left_passed": true,
+        "right_passed": true,
+        "left_finish_reason": "stop",
+        "right_finish_reason": "stop"
+      },
+      "greedy_1": {
+        "left_passed": false,
+        "right_passed": true,
+        "left_finish_reason": "length",
+        "right_finish_reason": "stop"
+      },
+      "greedy_2": {
+        "left_passed": false,
+        "right_passed": true,
+        "left_finish_reason": "length",
+        "right_finish_reason": "stop"
+      }
+    }
+  ],
+  "code_diffs": [
+    {
+      "id": "checkout_validation_py",
+      "greedy_1": {
+        "left_passed": false,
+        "right_passed": false,
+        "left_finish_reason": "length",
+        "right_finish_reason": "length"
+      },
+      "greedy_2": {
+        "left_passed": false,
+        "right_passed": false,
+        "left_finish_reason": "length",
+        "right_finish_reason": "length"
+      }
+    },
+    {
+      "id": "finance_report_py",
+      "greedy_1": {
+        "left_passed": true,
+        "right_passed": true,
+        "left_finish_reason": "stop",
+        "right_finish_reason": "stop"
+      },
+      "greedy_2": {
+        "left_passed": true,
+        "right_passed": true,
+        "left_finish_reason": "stop",
+        "right_finish_reason": "stop"
+      }
+    },
+    {
+      "id": "research_priority_py",
+      "greedy_1": {
+        "left_passed": true,
+        "right_passed": true,
+        "left_finish_reason": "stop",
+        "right_finish_reason": "stop"
+      },
+      "greedy_2": {
+        "left_passed": true,
+        "right_passed": true,
+        "left_finish_reason": "stop",
+        "right_finish_reason": "stop"
+      }
+    }
+  ]
+}

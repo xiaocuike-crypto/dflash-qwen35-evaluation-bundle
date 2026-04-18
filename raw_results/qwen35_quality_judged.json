@@ -1,0 +1,119 @@
+{
+  "baseline_service": "baseline",
+  "candidate_service": "dflash",
+  "totals": {
+    "baseline_wins": 2,
+    "candidate_wins": 0,
+    "ties": 2
+  },
+  "comparisons": [
+    {
+      "id": "qa_doc_audit",
+      "greedy_exact_match": false,
+      "greedy_similarity": 0.3191,
+      "sampled_similarity": 0.1541,
+      "primary_judge_winner": "A",
+      "swapped_judge_winner_remapped": "A",
+      "final_winner": "A",
+      "primary_reason": "Answer A followed all instructions, providing the three required sections (weak deliverables, verification steps, remediation plan) with concrete details. Answer B failed to complete the response, cutting off mid-sentence in the first section and omitting the verification and remediation sections entirely.",
+      "swapped_reason": "Answer A failed to complete the requested task, cutting off mid-sentence in the first section and omitting the required verification steps and remediation plan entirely. Answer B provided a complete response covering all three required sections with concrete, actionable advice.",
+      "baseline_scores": {
+        "instruction_following": 10.0,
+        "correctness": 9.0,
+        "completeness": 10.0,
+        "usefulness": 9.0,
+        "clarity": 9.0
+      },
+      "candidate_scores": {
+        "instruction_following": 2.0,
+        "correctness": 5.5,
+        "completeness": 1.5,
+        "usefulness": 2.0,
+        "clarity": 5.0
+      },
+      "baseline_sampled_tokens": 420,
+      "candidate_sampled_tokens": 420
+    },
+    {
+      "id": "checkout_impl",
+      "greedy_exact_match": false,
+      "greedy_similarity": 0.2062,
+      "sampled_similarity": 0.1735,
+      "primary_judge_winner": "A",
+      "swapped_judge_winner_remapped": "tie",
+      "final_winner": "tie",
+      "primary_reason": "Answer A provides a more complete and coherent implementation plan. It correctly identifies the need for Babel for in-browser JSX compilation (a critical detail for browser-only React) and outlines the component structure more thoroughly before cutting off. Answer B cuts off mid-sentence in the middle of defining the first step component, failing to cover the required 'address plus payment' and 'order confirmation' steps, validation rules, failure states, or data structures as requested.",
+      "swapped_reason": "Both answers fail to provide a complete implementation plan as they both cut off mid-sentence in the 'Component Boundaries' section. Neither answer covers the required sections for validation rules, failure states, key data structures, or bug-prone areas. Both correctly identify the architectural constraints (ESM, CDN, no Node), but the truncation makes them equally incomplete and unusable.",
+      "baseline_scores": {
+        "instruction_following": 5.5,
+        "correctness": 8.0,
+        "completeness": 4.0,
+        "usefulness": 4.5,
+        "clarity": 8.5
+      },
+      "candidate_scores": {
+        "instruction_following": 3.5,
+        "correctness": 7.5,
+        "completeness": 2.0,
+        "usefulness": 2.5,
+        "clarity": 8.0
+      },
+      "baseline_sampled_tokens": 420,
+      "candidate_sampled_tokens": 420
+    },
+    {
+      "id": "finance_prd",
+      "greedy_exact_match": false,
+      "greedy_similarity": 0.6987,
+      "sampled_similarity": 0.456,
+      "primary_judge_winner": "tie",
+      "swapped_judge_winner_remapped": "tie",
+      "final_winner": "tie",
+      "primary_reason": "Both answers failed to complete the task as they were cut off mid-sentence in the 'MVP Scope' section, missing critical required sections like Non-Functional Requirements, Risks, and Milestones. Both provided identical high-quality content for the sections they did complete before truncating.",
+      "swapped_reason": "Both models failed to complete the task as they both cut off mid-sentence in the 'MVP Scope' section, resulting in incomplete documents that miss critical required sections like Non-Functional Requirements, Risks, and Milestones.",
+      "baseline_scores": {
+        "instruction_following": 3.0,
+        "correctness": 8.0,
+        "completeness": 2.0,
+        "usefulness": 3.0,
+        "clarity": 8.5
+      },
+      "candidate_scores": {
+        "instruction_following": 3.0,
+        "correctness": 8.0,
+        "completeness": 2.0,
+        "usefulness": 3.0,
+        "clarity": 8.5
+      },
+      "baseline_sampled_tokens": 420,
+      "candidate_sampled_tokens": 420
+    },
+    {
+      "id": "finance_architecture",
+      "greedy_exact_match": false,
+      "greedy_similarity": 0.1485,
+      "sampled_similarity": 0.1663,
+      "primary_judge_winner": "A",
+      "swapped_judge_winner_remapped": "A",
+      "final_winner": "A",
+      "primary_reason": "Answer A provides a complete, implementation-oriented architecture covering all requested sections (module boundaries, data flow, storage, charting, constraints, error handling, and extensions). Answer B is incomplete, cutting off mid-sentence in the Data Flow section, and fails to address specific requirements like charting libraries, form constraints, and error handling strategies.",
+      "swapped_reason": "Answer A is critically incomplete, cutting off mid-sentence in the Data Flow section and failing to address client-side storage strategy, charting, form constraints, error handling, or extension points as requested. Answer B provides a complete, implementation-oriented proposal covering all required sections with specific technology choices (Next.js, Zod, Decimal.js) and clear module boundaries.",
+      "baseline_scores": {
+        "instruction_following": 9.0,
+        "correctness": 9.0,
+        "completeness": 9.0,
+        "usefulness": 9.0,
+        "clarity": 9.0
+      },
+      "candidate_scores": {
+        "instruction_following": 3.0,
+        "correctness": 6.0,
+        "completeness": 1.5,
+        "usefulness": 2.5,
+        "clarity": 6.0
+      },
+      "baseline_sampled_tokens": 420,
+      "candidate_sampled_tokens": 420
+    }
+  ]
+}

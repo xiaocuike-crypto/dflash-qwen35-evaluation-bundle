@@ -1,0 +1,84 @@
+{
+  "baseline_service": "baseline_longcode",
+  "candidate_service": "dflash_longcode",
+  "summary": {
+    "baseline_passes": {
+      "default": 2,
+      "greedy_1": 2,
+      "greedy_2": 2
+    },
+    "candidate_passes": {
+      "default": 2,
+      "greedy_1": 2,
+      "greedy_2": 2
+    },
+    "baseline_self_exact": 3,
+    "candidate_self_exact": 3,
+    "cross_service_greedy_exact": 0
+  },
+  "diffs": [
+    {
+      "id": "checkout_pricing_module",
+      "default": {
+        "baseline_passed": true,
+        "candidate_passed": true,
+        "baseline_finish_reason": "stop",
+        "candidate_finish_reason": "stop"
+      },
+      "greedy_1": {
+        "baseline_passed": true,
+        "candidate_passed": true,
+        "baseline_finish_reason": "stop",
+        "candidate_finish_reason": "stop"
+      },
+      "greedy_2": {
+        "baseline_passed": true,
+        "candidate_passed": true,
+        "baseline_finish_reason": "stop",
+        "candidate_finish_reason": "stop"
+      }
+    },
+    {
+      "id": "finance_ledger_module",
+      "default": {
+        "baseline_passed": true,
+        "candidate_passed": true,
+        "baseline_finish_reason": "stop",
+        "candidate_finish_reason": "stop"
+      },
+      "greedy_1": {
+        "baseline_passed": true,
+        "candidate_passed": true,
+        "baseline_finish_reason": "stop",
+        "candidate_finish_reason": "stop"
+      },
+      "greedy_2": {
+        "baseline_passed": true,
+        "candidate_passed": true,
+        "baseline_finish_reason": "stop",
+        "candidate_finish_reason": "stop"
+      }
+    },
+    {
+      "id": "research_evidence_module",
+      "default": {
+        "baseline_passed": false,
+        "candidate_passed": false,
+        "baseline_finish_reason": "stop",
+        "candidate_finish_reason": "stop"
+      },
+      "greedy_1": {
+        "baseline_passed": false,
+        "candidate_passed": false,
+        "baseline_finish_reason": "stop",
+        "candidate_finish_reason": "stop"
+      },
+      "greedy_2": {
+        "baseline_passed": false,
+        "candidate_passed": false,
+        "baseline_finish_reason": "stop",
+        "candidate_finish_reason": "stop"
+      }
+    }
+  ]
+}
